@@ -149,42 +149,84 @@
   @apply absolute h-2 w-1/4;
   background: radial-gradient(closest-side, #fff0c4, #f5b43c99 35%, transparent);
 }
+/* Menu on large screens */
 .header-menu {
-  @apply absolute inset-x-0 top-full flex max-h-[75vh] flex-col items-start gap-5 overflow-y-auto border-b border-gold bg-white p-5 font-semibold shadow-lg lg:static lg:max-h-none lg:flex-row lg:items-center lg:gap-6 lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none;
-}
-/* On phones the menu drops open from its top edge, like a wall calendar page */
-@media (width < 64rem) {
-  .header-menu {
-    visibility: hidden;
-    opacity: 0;
-    transform: perspective(900px) rotateX(-90deg);
-    transform-origin: top;
-    transition:
-      transform 0.4s ease-in,
-      opacity 0.4s ease-in,
-      visibility 0.4s;
-  }
-  .header-menu-open {
-    visibility: visible;
-    opacity: 1;
-    transform: perspective(900px) rotateX(0deg);
-    /* The curve goes a little past the end, so the page swings into place */
-    transition:
-      transform 0.7s cubic-bezier(0.3, 1.35, 0.5, 1),
-      opacity 0.25s;
-  }
+  @apply hidden items-center gap-6 font-semibold lg:flex;
 }
 .services-menu {
-  @apply invisible grid w-full opacity-0 lg:absolute lg:top-10 lg:w-64;
-  grid-template-rows: 0fr;
+  @apply invisible absolute top-10 w-64 opacity-0;
   transform: perspective(900px) rotateX(-90deg);
   transform-origin: top;
   transition: all 0.35s ease;
 }
 .services-menu-open {
   @apply visible opacity-100;
-  grid-template-rows: 1fr;
   transform: perspective(900px) rotateX(0deg);
+}
+
+/* Phone menu: rows of folded paper that open and close like a calendar */
+@property --fold {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+.fold-menu {
+  @apply absolute inset-x-0 top-full overflow-x-hidden overflow-y-auto font-semibold drop-shadow-xl lg:hidden;
+  max-height: calc(100dvh - 8rem); /* screen height without the header */
+}
+.fold {
+  --fold: 90deg;
+  --size: 56; /* height of a row in px */
+  --depth: 500; /* smaller number = stronger 3D effect */
+  @apply relative invisible;
+  /* Height of the tilted paper, so the edges of two panels always meet */
+  height: calc(
+    var(--size) * 1px * cos(var(--fold)) / (1 + var(--size) / var(--depth) * sin(var(--fold)))
+  );
+  transition:
+    --fold 0.6s cubic-bezier(0.45, 0, 0.25, 1),
+    visibility 0.6s;
+  transition-delay: calc((2 - var(--pair)) * 70ms);
+}
+.fold-open {
+  --fold: 0deg;
+  @apply visible;
+  transition-delay: calc(var(--pair) * 70ms);
+}
+.fold-paper {
+  @apply absolute inset-x-0 flex items-center gap-1 bg-white px-5;
+  height: calc(var(--size) * 1px);
+}
+.fold-top .fold-paper {
+  top: 0;
+  height: calc(var(--size) * 1px + 3px); /* covers the hairline gap at the crease */
+  transform-origin: top;
+  transform: perspective(calc(var(--depth) * 1px)) rotateX(calc(var(--fold) * -1));
+}
+.fold-bottom .fold-paper {
+  @apply border-y border-navy/10;
+  bottom: 0;
+  transform-origin: bottom;
+  transform: perspective(calc(var(--depth) * 1px)) rotateX(var(--fold));
+}
+/* Shadow that gets darker towards the crease while the paper is folded */
+.fold-paper::after {
+  content: "";
+  @apply pointer-events-none absolute inset-0;
+  background: linear-gradient(#03213d33, #03213dcc);
+  opacity: sin(var(--fold));
+}
+.fold-bottom .fold-paper::after {
+  background: linear-gradient(#03213d99, #03213d11);
+}
+.fold:last-child .fold-paper {
+  @apply border-b-2 border-gold;
+}
+.fold .nav-btn {
+  @apply py-2;
+}
+.fold-service {
+  @apply bg-[#f3f6fa] pl-9 text-sm;
 }
 .services-arrow {
   transition: transform 0.35s ease;

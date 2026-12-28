@@ -46,5 +46,5 @@ export default function useHeaderScroll() {
     };
   }, []);
 
-  return { scrolled, hidden };
+  return { scrolled, hidden, showHeader: () => setHidden(false) };
 }

@@ -4,21 +4,29 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import HeaderShape from "@/components/ui/HeaderShape";
+import MobileMenu from "@/components/ui/MobileMenu";
+import ServicesButton from "@/components/ui/ServicesButton";
 import useHeaderScroll from "@/components/ui/useHeaderScroll";
 import { nav, services, site } from "@/lib/data";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
-  const { scrolled, hidden } = useHeaderScroll();
+  const { scrolled, hidden, showHeader } = useHeaderScroll();
   const pathname = usePathname();
 
   // Never hide the header while one of its menus is open
   const isHidden = hidden && !menuOpen && !servicesOpen;
 
+  function toggleServices() {
+    setServicesOpen(!servicesOpen);
+  }
+
+  // The header stays in place, so the closing animation can be seen
   function closeMenus() {
+    showHeader();
     setMenuOpen(false);
     setServicesOpen(false);
   }
@@ -48,15 +56,16 @@ export default function Navbar() {
           className="p-2 lg:hidden"
           aria-label="Menu"
           aria-expanded={menuOpen}
-          onClick={() => setMenuOpen(!menuOpen)}
+          aria-controls="mobile-menu"
+          onClick={() => (menuOpen ? closeMenus() : setMenuOpen(true))}
         >
           {menuOpen ? <X /> : <Menu />}
         </button>
 
-        <div className={`header-menu ${menuOpen ? "header-menu-open" : ""}`}>
-          <ul className="flex flex-col gap-4 lg:flex-row lg:gap-7">
+        <div className="header-menu">
+          <ul className="flex gap-7">
             {nav.map(({ label, href }) => (
-              <li key={href} className="relative flex flex-wrap items-center gap-1">
+              <li key={href} className="relative flex items-center">
                 <Link
                   href={href}
                   onClick={closeMenus}
@@ -68,7 +77,7 @@ export default function Navbar() {
                 {href === "/#services" && (
                   <ServicesDropdown
                     isOpen={servicesOpen}
-                    onToggle={() => setServicesOpen(!servicesOpen)}
+                    onToggle={toggleServices}
                     onSelect={closeMenus}
                   />
                 )}
@@ -82,6 +91,14 @@ export default function Navbar() {
           </Link>
         </div>
       </nav>
+
+      <MobileMenu
+        isOpen={menuOpen}
+        servicesOpen={servicesOpen}
+        pathname={pathname}
+        onToggleServices={toggleServices}
+        onSelect={closeMenus}
+      />
     </header>
   );
 }
@@ -89,25 +106,18 @@ export default function Navbar() {
 function ServicesDropdown({ isOpen, onToggle, onSelect }) {
   return (
     <>
-      <button aria-label="Show services" aria-expanded={isOpen} onClick={onToggle}>
-        <ChevronDown
-          size={18}
-          className={`services-arrow ${isOpen ? "services-arrow-open" : ""}`}
-        />
-      </button>
+      <ServicesButton isOpen={isOpen} onClick={onToggle} />
 
       <div className={`services-menu ${isOpen ? "services-menu-open" : ""}`}>
-        <div className="overflow-hidden">
-          <ul className="space-y-2 border border-gold bg-white p-3">
-            {services.map(({ id, title }) => (
-              <li key={id}>
-                <Link href={`/#${id}`} onClick={onSelect} className="hover:text-gold">
-                  {title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="space-y-2 border border-gold bg-white p-3">
+          {services.map(({ id, title }) => (
+            <li key={id}>
+              <Link href={`/#${id}`} onClick={onSelect} className="hover:text-gold">
+                {title}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </>
   );
