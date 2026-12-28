@@ -13,19 +13,29 @@ export function Eyebrow({ children, centered, className = "" }) {
   );
 }
 
+// Double shield with a tick, in half-transparent gold
 export function ShieldOutline({ className }) {
   return (
     <svg
-      viewBox="0 0 100 110"
+      viewBox="0 0 302 368"
+      fill="none"
+      strokeLinejoin="round"
+      strokeLinecap="round"
       aria-hidden="true"
-      className={`absolute hidden text-amber opacity-30 lg:block ${className}`}
+      className={`shield-outline ${className}`}
     >
       <path
-        d="M50 4 96 20V60Q96 90 50 106 4 90 4 60V20Z"
-        fill="none"
+        d="M151 10Q100 56 10 60V170Q10 290 151 358 292 290 292 170V60Q202 56 151 10Z"
         stroke="currentColor"
-        strokeWidth="5"
+        strokeWidth="19"
       />
+      <path
+        d="M151 62Q118 94 52 97V172Q52 260 151 307 250 260 250 172V97Q184 94 151 62Z"
+        fill="currentColor"
+        stroke="currentColor"
+        strokeWidth="14"
+      />
+      <path d="M95 192 134 227 207 141" className="stroke-midnight" strokeWidth="19" />
     </svg>
   );
 }

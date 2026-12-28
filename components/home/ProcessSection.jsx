@@ -39,7 +39,7 @@ function ProcessCard({ title, text, Icon, isLast }) {
     <li className="process-card open-card">
       <CardTop />
       <span className="process-badge">
-        <Hexagon className="text-[#0a2a4a]" />
+        <Hexagon className="text-[#f8f9fb]" />
         <Icon className="relative h-11 w-11" />
       </span>
 

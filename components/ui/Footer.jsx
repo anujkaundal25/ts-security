@@ -21,7 +21,7 @@ export default function Footer() {
                 alt=""
                 width={80}
                 height={80}
-                className="h-18 w-18 rounded-md bg-white object-contain p-1"
+                className="h-25 w-25 rounded-md bg-white object-contain p-1"
               />
               {/* <p className="font-display text-2xl font-bold">
                 TS <span className="text-amber">Security</span>

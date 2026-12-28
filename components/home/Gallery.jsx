@@ -62,7 +62,7 @@ export default function Gallery({ preview }) {
             <img
               src={photo.src}
               alt={photo.alt}
-              className="w-full aspect-[4/3] object-cover transition duration-500 hover:scale-105"
+              className="w-full aspect-[4/3] object-cover transition duration-600 hover:scale-105"
             />
           </button>
         ))}
