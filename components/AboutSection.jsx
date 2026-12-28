@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function AboutSection(){return <section className="sec"><div className="wrap grid gap-10 md:grid-cols-2 items-center"><img src="/images/4.svg" alt="Security team placeholder"/><div><h2>Your Trusted Partner in Safety & Protection</h2><p className="mb-6">We are committed to providing professional, disciplined, reliable and well-trained security personnel.</p><Link href="/about" className="btn">Read More</Link></div></div></section>}
