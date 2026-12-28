@@ -1,13 +1,97 @@
 "use client";
-import {useState} from "react";
-import {services} from "@/lib/data";
-const fields=[["name","Full Name","text"],["phone","Phone Number","tel"],["email","Email Address","email"],["requirement","Event / Security Requirement","text"],["location","Location","text"]];
-export default function ContactForm(){const [state,set]=useState({busy:false,msg:""});
-async function send(e){e.preventDefault();const f=e.currentTarget;set({busy:true,msg:""});
-try{const r=await fetch("/api/enquiry",{method:"POST",body:JSON.stringify(Object.fromEntries(new FormData(f)))});const j=await r.json();if(!r.ok)throw new Error(j.error);f.reset();set({busy:false,msg:"Enquiry sent. We will contact you."})}
-catch(err){set({busy:false,msg:`Not sent: ${err.message}. Please call or WhatsApp us.`})}}
-const c="mt-1 w-full border border-navy/30 p-3";
-return <form onSubmit={send} className="space-y-4">{fields.map(([n,l,t])=><label key={n} className="block">{l}<input name={n} type={t} required pattern={n==="phone"?"[0-9+ ()\\-]{7,18}":undefined} className={c}/></label>)}
-<label className="block">Service Required<select name="service" required className={c}><option value="">Select a service</option>{services.map(s=><option key={s.id}>{s.title}</option>)}</select></label>
-<label className="block">Message<textarea name="message" rows="4" required className={c}/></label>
-<button disabled={state.busy} className="btn">{state.busy?"Sending…":"Submit Enquiry"}</button><p role="status">{state.msg}</p></form>}
+
+import { useState } from "react";
+import { ArrowRight } from "lucide-react";
+import { industries, services } from "@/lib/data";
+
+const fields = [
+  { name: "name", label: "Full Name", type: "text" },
+  { name: "phone", label: "Phone Number", type: "tel", pattern: "[0-9+ ()\\-]{7,18}" },
+  { name: "email", label: "Email Address", type: "email" },
+  { name: "location", label: "Location", type: "text" },
+];
+
+export default function ContactForm() {
+  const [sending, setSending] = useState(false);
+  const [message, setMessage] = useState("");
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+
+    setSending(true);
+    setMessage("");
+
+    try {
+      const response = await fetch("/api/enquiry", {
+        method: "POST",
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error);
+
+      form.reset();
+      setMessage("Enquiry sent. We will contact you.");
+    } catch (error) {
+      setMessage(`Not sent: ${error.message}. Please call or WhatsApp us.`);
+    } finally {
+      setSending(false);
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="grid content-start gap-4 sm:grid-cols-2">
+      {fields.map(({ name, label, type, pattern }) => (
+        <input
+          key={name}
+          name={name}
+          type={type}
+          required
+          pattern={pattern}
+          placeholder={label}
+          aria-label={label}
+          className="form-field"
+        />
+      ))}
+
+      <SelectField
+        name="requirement"
+        label="Event / Security Requirement"
+        options={[...industries, "Other"]}
+      />
+      <SelectField
+        name="service"
+        label="Select a Service"
+        options={services.map(({ title }) => title)}
+      />
+
+      <textarea
+        name="message"
+        rows="4"
+        required
+        placeholder="Message"
+        aria-label="Message"
+        className="form-field col-span-full"
+      />
+
+      <button disabled={sending} className="form-btn">
+        {sending ? "Sending…" : "Submit Enquiry"}
+        <ArrowRight size={18} />
+      </button>
+      <p role="status" className="col-span-full empty:hidden">
+        {message}
+      </p>
+    </form>
+  );
+}
+
+function SelectField({ name, label, options }) {
+  return (
+    <select name={name} required aria-label={label} defaultValue="" className="form-field">
+      <option value="">{label}</option>
+      {options.map((option) => (
+        <option key={option}>{option}</option>
+      ))}
+    </select>
+  );
+}

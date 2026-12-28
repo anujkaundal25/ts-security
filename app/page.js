@@ -1,42 +1,27 @@
-import Link from "next/link";
-import HomeHero from "@/components/HomeHero";
-import ServiceCard from "@/components/ServiceCard";
-import AboutSection from "@/components/AboutSection";
-import WhyChooseUs from "@/components/WhyChooseUs";
-import Gallery from "@/components/Gallery";
-import CTA from "@/components/CTA";
-import { services } from "@/lib/data";
+import HomeHero from "@/components/home/HomeHero";
+import AboutSection from "@/components/home/AboutSection";
+import ServicesSection from "@/components/home/ServicesSection";
+import WhyChooseUs from "@/components/home/WhyChooseUs";
+import IndustriesSection from "@/components/home/IndustriesSection";
+import ProcessSection from "@/components/home/ProcessSection";
+import TestimonialsSection from "@/components/home/TestimonialsSection";
+import FaqSection from "@/components/home/FaqSection";
+import ContactSection from "@/components/home/ContactSection";
+import CTA from "@/components/home/CTA";
 
+// The header and footer are in app/layout.js; the stats bar is inside HomeHero
 export default function Home() {
   return (
     <>
       <HomeHero />
-
-      <section className="sec">
-        <div className="wrap">
-          <h2>Our Services</h2>
-          <div className="grid3">
-            {services.map((service) => (
-              <ServiceCard key={service.id} s={service} />
-            ))}
-          </div>
-        </div>
-      </section>
-
       <AboutSection />
-
+      <ServicesSection />
       <WhyChooseUs />
-
-      <section className="sec">
-        <div className="wrap">
-          <h2>Gallery</h2>
-          <Gallery preview />
-          <Link href="/gallery" className="btn mt-8">
-            View Full Gallery
-          </Link>
-        </div>
-      </section>
-
+      <IndustriesSection />
+      <ProcessSection />
+      <TestimonialsSection />
+      <FaqSection />
+      <ContactSection />
       <CTA />
     </>
   );

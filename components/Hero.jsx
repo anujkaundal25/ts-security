@@ -4,7 +4,7 @@ export default function Hero({ title, sub }) {
     <section
       className="bg-navy bg-cover bg-center py-20 text-white"
       style={{
-        backgroundImage: "linear-gradient(90deg,#03213df2,#03213d99),url(/images/0.svg)",
+        backgroundImage: "linear-gradient(90deg,#03213df2,#03213d99),url(/images/page-banner.webp)",
       }}
     >
       <div className="wrap rise">

@@ -1,7 +1,43 @@
-export async function POST(req){
-const fail=(error,status)=>Response.json({error},{status});
-let d;try{d=await req.json()}catch{return fail("Invalid request",400)}
-if(["name","phone","email","service","requirement","location","message"].some(k=>typeof d?.[k]!=="string"||!d[k].trim()||d[k].length>2000)||!/^\S+@\S+\.\S+$/.test(d.email))return fail("Please check all fields",400);
-const url=process.env.CONTACT_WEBHOOK_URL;if(!url)return fail("The enquiry form is not connected yet",503);
-try{const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});if(!r.ok)throw 0}catch{return fail("Delivery failed",502)}
-return Response.json({ok:true})}
+const requiredFields = ["name", "phone", "email", "service", "requirement", "location", "message"];
+const maxLength = 2000;
+const emailPattern = /^\S+@\S+\.\S+$/;
+
+function fail(error, status) {
+  return Response.json({ error }, { status });
+}
+
+function isValid(data) {
+  const fieldsAreValid = requiredFields.every((field) => {
+    const value = data?.[field];
+    return typeof value === "string" && value.trim() && value.length <= maxLength;
+  });
+  return fieldsAreValid && emailPattern.test(data.email);
+}
+
+// Checks the contact form and passes it on to CONTACT_WEBHOOK_URL
+export async function POST(request) {
+  let data;
+  try {
+    data = await request.json();
+  } catch {
+    return fail("Invalid request", 400);
+  }
+
+  if (!isValid(data)) return fail("Please check all fields", 400);
+
+  const webhookUrl = process.env.CONTACT_WEBHOOK_URL;
+  if (!webhookUrl) return fail("The enquiry form is not connected yet", 503);
+
+  try {
+    const response = await fetch(webhookUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    if (!response.ok) throw new Error(`Webhook returned ${response.status}`);
+  } catch {
+    return fail("Delivery failed", 502);
+  }
+
+  return Response.json({ ok: true });
+}
