@@ -1,11 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { CornerCurve } from "@/components/home/Decor";
 import SocialIcon from "@/components/ui/SocialIcons";
 import { nav, services, site, tel } from "@/lib/data";
 
-const quickLinks = [...nav, { label: "Gallery", href: "/gallery-2" }];
+// Services have their own column, so they are left out here
+const quickLinks = [
+  ...nav.filter(({ label }) => label !== "Services"),
+  { label: "Gallery", href: "/gallery-2" },
+];
 
 export default function Footer() {
   return (
@@ -21,7 +25,7 @@ export default function Footer() {
                 alt=""
                 width={80}
                 height={80}
-                className="h-25 w-25 rounded-md bg-white object-contain p-1"
+                className="h-35 w-35 rounded-md bg-white object-cover p-1"
               />
               {/* <p className="font-display text-2xl font-bold">
                 TS <span className="text-amber">Security</span>
@@ -40,9 +44,7 @@ export default function Footer() {
           <FooterColumn title="Quick Links">
             {quickLinks.map(({ label, href }) => (
               <li key={href}>
-                <Link href={href} className="hover:text-amber">
-                  · {label}
-                </Link>
+                <ArrowLink href={href}>{label}</ArrowLink>
               </li>
             ))}
           </FooterColumn>
@@ -50,9 +52,7 @@ export default function Footer() {
           <FooterColumn title="Our Services">
             {services.map(({ id, title }) => (
               <li key={id}>
-                <Link href={`/#${id}`} className="hover:text-amber">
-                  {title}
-                </Link>
+                <ArrowLink href={`/#${id}`}>{title}</ArrowLink>
               </li>
             ))}
           </FooterColumn>
@@ -99,6 +99,16 @@ function FooterColumn({ title, children }) {
       <h3 className="mb-3 text-lg text-amber">{title}</h3>
       <ul className="space-y-2">{children}</ul>
     </div>
+  );
+}
+
+// On hover an arrow slides in and the text moves aside for it
+function ArrowLink({ href, children }) {
+  return (
+    <Link href={href} className="arrow-link">
+      <ArrowRight size={15} aria-hidden="true" />
+      <span>{children}</span>
+    </Link>
   );
 }
 

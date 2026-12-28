@@ -483,6 +483,32 @@
 .footer-link {
   @apply flex items-center gap-2.5 hover:text-amber;
 }
+.arrow-link {
+  @apply relative inline-block;
+
+  svg {
+    @apply absolute top-[3px] left-0 -translate-x-2 text-amber opacity-0;
+    transition: all 0.4s ease;
+  }
+  span {
+    @apply inline-block;
+    transition: all 0.4s ease;
+  }
+  &:focus-visible svg {
+    @apply translate-x-0 opacity-100;
+  }
+  &:focus-visible span {
+    @apply translate-x-5.5 text-amber;
+  }
+  @media (hover: hover) {
+    &:hover svg {
+      @apply translate-x-0 opacity-100;
+    }
+    &:hover span {
+      @apply translate-x-5.5 text-amber;
+    }
+  }
+}
 .social-circle {
   @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/40;
 }
