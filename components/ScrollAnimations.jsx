@@ -16,11 +16,25 @@ export default function ScrollAnimations() {
       { rootMargin: "0px 0px -8% 0px" },
     );
 
+    // The process arrows play again on every visit: they reset when out of view
+    const replayObserver = new IntersectionObserver(
+      (entries) => {
+        for (const { isIntersecting, intersectionRatio, target } of entries) {
+          if (intersectionRatio >= 0.4) target.dataset.open = "true";
+          else if (!isIntersecting) delete target.dataset.open;
+        }
+      },
+      { threshold: [0, 0.4] },
+    );
+
     function watchNewItems() {
       const items = document.querySelectorAll(
         ".open-image:not([data-open]), .open-card:not([data-open])",
       );
       items.forEach((item) => viewObserver.observe(item));
+
+      const steps = document.querySelectorAll(".process-steps");
+      steps.forEach((list) => replayObserver.observe(list));
     }
 
     watchNewItems();
@@ -31,6 +45,7 @@ export default function ScrollAnimations() {
 
     return () => {
       viewObserver.disconnect();
+      replayObserver.disconnect();
       pageObserver.disconnect();
     };
   }, []);

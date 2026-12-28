@@ -435,6 +435,27 @@
 .process-arrow {
   @apply absolute top-1/2 -right-9 hidden translate-x-1/2 -translate-y-1/2 text-[#d9982a] lg:block;
 }
+/* The arrows appear one after another, every time the section comes into view */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .process-steps:not([data-open]) .process-arrow {
+    opacity: 0;
+  }
+}
+.process-steps[data-open] .process-arrow {
+  animation: arrow-in 0.6s ease 0.6s backwards;
+}
+.process-steps[data-open] .process-card:nth-child(2) .process-arrow {
+  animation-delay: 1.2s;
+}
+.process-steps[data-open] .process-card:nth-child(3) .process-arrow {
+  animation-delay: 1.8s;
+}
+@keyframes arrow-in {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+}
 
 /* Testimonials */
 .testimonials {

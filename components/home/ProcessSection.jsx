@@ -24,7 +24,7 @@ export default function ProcessSection() {
           From consultation to ongoing security, we make it simple, clear and reliable.
         </p>
 
-        <ol className="mt-18 grid gap-x-6 gap-y-18 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-18">
+        <ol className="process-steps mt-18 grid gap-x-6 gap-y-18 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-18">
           {steps.map((step, index) => (
             <ProcessCard key={step.title} isLast={index === steps.length - 1} {...step} />
           ))}
