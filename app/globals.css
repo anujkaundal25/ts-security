@@ -501,6 +501,12 @@
   @apply inline-flex items-center gap-2 rounded-md rounded-tl-3xl rounded-br-3xl px-7 py-3 font-semibold whitespace-nowrap text-navy;
   background: linear-gradient(#ffcb5c, #f0ae35);
 }
+/* Room for the floating contact icons on smaller screens */
+@media (width < 80rem) {
+  footer .wrap {
+    padding-right: 5rem;
+  }
+}
 .footer-link {
   @apply flex items-center gap-2.5 hover:text-amber;
 }
@@ -581,6 +587,58 @@
 }
 .faq-answer {
   @apply grid transition-all duration-300 ease-out motion-reduce:transition-none;
+}
+
+/* Floating Call, WhatsApp and Email icons */
+.floating-contact {
+  @apply fixed right-3 bottom-4 z-30 flex flex-col gap-4 lg:right-5 lg:bottom-6;
+  filter: drop-shadow(0 5px 10px #01162c66);
+}
+.contact-link {
+  @apply relative block;
+}
+/* A gold hexagon with a dark blue one inside it, so the gold shows as a border */
+.contact-hexagon {
+  --hexagon: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  @apply relative isolate flex h-15 w-13 items-center justify-center text-white;
+  background: #d09122; /* border */
+  clip-path: var(--hexagon);
+  transition: scale 0.4s ease;
+
+  svg {
+    animation: contact-blink 3s ease-in-out infinite;
+  }
+
+  &::before {
+    content: "";
+    @apply absolute inset-[2px] -z-10;
+    background: #032447;
+    clip-path: var(--hexagon);
+  }
+}
+@keyframes contact-blink {
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+}
+.contact-info {
+  @apply invisible absolute top-1/2 right-full mr-2 -translate-y-1/2 rounded-full border border-gold bg-white px-4 py-1.5 text-sm font-semibold whitespace-nowrap text-navy opacity-0;
+  transform: translateX(16px);
+  transition: all 0.4s ease;
+}
+.contact-link:focus-visible .contact-info {
+  @apply visible opacity-100;
+  transform: none;
+}
+@media (hover: hover) {
+  .contact-link:hover .contact-info {
+    @apply visible opacity-100;
+    transform: none;
+  }
+  .contact-link:hover .contact-hexagon {
+    scale: 1.1;
+  }
 }
 
 /* All cards: on hover they grow upwards a little and glow */
