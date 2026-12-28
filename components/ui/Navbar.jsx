@@ -5,12 +5,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import HeaderShape from "@/components/ui/HeaderShape";
+import useHeaderScroll from "@/components/ui/useHeaderScroll";
 import { nav, services, site } from "@/lib/data";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const { scrolled, hidden } = useHeaderScroll();
   const pathname = usePathname();
+
+  // Never hide the header while one of its menus is open
+  const isHidden = hidden && !menuOpen && !servicesOpen;
 
   function closeMenus() {
     setMenuOpen(false);
@@ -23,21 +29,23 @@ export default function Navbar() {
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-gold/40 bg-white/80 text-navy backdrop-blur-lg">
-      <nav className="wrap flex flex-wrap items-center justify-between py-2">
-        <Link href="/">
+    <header className={`header ${isHidden ? "header-hidden" : ""}`}>
+      <HeaderShape scrolled={scrolled} />
+
+      <nav className="wrap relative flex items-center justify-between py-2">
+        <Link href="/" onClick={closeMenus}>
           <Image
             src={site.logo}
             alt="TS Security"
             width={100}
             height={100}
             loading="eager"
-            className="h-25 w-[90px] object-contain"
+            className="h-28 w-[100px] object-cover"
           />
         </Link>
 
         <button
-          className="lg:hidden p-2"
+          className="p-2 lg:hidden"
           aria-label="Menu"
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen(!menuOpen)}
@@ -45,56 +53,62 @@ export default function Navbar() {
           {menuOpen ? <X /> : <Menu />}
         </button>
 
-        <ul
-          className={`${menuOpen ? "flex" : "hidden"} max-h-[75vh] overflow-y-auto w-full flex-col gap-4 py-4 font-semibold lg:flex lg:w-auto lg:flex-row lg:items-center lg:overflow-visible lg:py-0`}
-        >
-          {nav.map(({ label, href }) => {
-            const hasDropdown = href === "/services";
+        <div className={`header-menu ${menuOpen ? "header-menu-open" : ""}`}>
+          <ul className="flex flex-col gap-4 lg:flex-row lg:gap-7">
+            {nav.map(({ label, href }) => (
+              <li key={href} className="relative flex flex-wrap items-center gap-1">
+                <Link
+                  href={href}
+                  onClick={closeMenus}
+                  className={`header-link ${pathname === href ? "header-link-active" : ""}`}
+                >
+                  {label}
+                </Link>
 
-            return (
-              <li key={href} className="relative">
-                <span className="flex items-center gap-1">
-                  <Link href={href} className={pathname === href ? "text-gold" : "hover:text-gold"}>
-                    {label}
-                  </Link>
-                  {hasDropdown && (
-                    <button
-                      aria-label="Show services"
-                      aria-expanded={servicesOpen}
-                      onClick={() => setServicesOpen(!servicesOpen)}
-                    >
-                      <ChevronDown size={16} />
-                    </button>
-                  )}
-                </span>
-
-                {hasDropdown && servicesOpen && (
-                  <ul className="bg-white border border-gold p-3 space-y-2 lg:absolute lg:w-64 lg:top-9">
-                    {services.map((service) => (
-                      <li key={service.id}>
-                        <Link
-                          href={`/services#${service.id}`}
-                          onClick={closeMenus}
-                          className="hover:text-gold"
-                        >
-                          {service.title}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+                {href === "/#services" && (
+                  <ServicesDropdown
+                    isOpen={servicesOpen}
+                    onToggle={() => setServicesOpen(!servicesOpen)}
+                    onSelect={closeMenus}
+                  />
                 )}
               </li>
-            );
-          })}
+            ))}
+          </ul>
 
-          <li>
-            <Link href="/contact" className="nav-btn">
-              Get a Quote
-              <ArrowRight size={17} />
-            </Link>
-          </li>
-        </ul>
+          <Link href="/#contact" onClick={closeMenus} className="nav-btn">
+            Get a Quote
+            <ArrowRight size={18} />
+          </Link>
+        </div>
       </nav>
     </header>
+  );
+}
+
+function ServicesDropdown({ isOpen, onToggle, onSelect }) {
+  return (
+    <>
+      <button aria-label="Show services" aria-expanded={isOpen} onClick={onToggle}>
+        <ChevronDown
+          size={18}
+          className={`services-arrow ${isOpen ? "services-arrow-open" : ""}`}
+        />
+      </button>
+
+      <div className={`services-menu ${isOpen ? "services-menu-open" : ""}`}>
+        <div className="overflow-hidden">
+          <ul className="space-y-2 border border-gold bg-white p-3">
+            {services.map(({ id, title }) => (
+              <li key={id}>
+                <Link href={`/#${id}`} onClick={onSelect} className="hover:text-gold">
+                  {title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </>
   );
 }

@@ -12,7 +12,7 @@ const icons = [
 
 export default function Stats() {
   return (
-    <ul className="stats-bar">
+    <ul className="stats-bar open-card">
       {stats.map(({ label, value }, index) => (
         <li key={label} className="flex flex-col items-center justify-center px-3 text-center">
           <span className="flex h-11 items-center text-amber">{icons[index]}</span>

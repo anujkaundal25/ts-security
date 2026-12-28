@@ -29,7 +29,7 @@ export default function IndustriesSection() {
             const Icon = icons[index];
 
             return (
-              <li key={industry} className="industry-card">
+              <li key={industry} className="industry-card open-card">
                 <Icon size={44} className="text-amber" />
                 <h3 className="max-w-32 text-base text-balance">{industry}</h3>
               </li>

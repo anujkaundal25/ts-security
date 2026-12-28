@@ -11,7 +11,7 @@ const details = [
 
 export default function ContactSection() {
   return (
-    <section className="contact">
+    <section id="contact" className="contact">
       <div className="wrap grid items-center gap-10 lg:grid-cols-2">
         <div>
           <div className="mb-8 flex items-start gap-3">
@@ -25,7 +25,7 @@ export default function ContactSection() {
           <div className="grid gap-8 sm:grid-cols-[auto_1fr] xl:gap-12">
             <ul className="space-y-7">
               {details.map(({ label, value, href, Icon }) => (
-                <li key={label} className="flex items-center gap-4">
+                <li key={label} className="open-card flex items-center gap-4">
                   <span className="contact-icon">
                     <Icon size={22} />
                   </span>
@@ -42,11 +42,11 @@ export default function ContactSection() {
                 </li>
               ))}
             </ul>
-            <OfficeMap className="h-72 w-full rounded-2xl border border-gold/30" />
+            <OfficeMap className="open-image h-72 w-full rounded-2xl border border-gold/30" />
           </div>
         </div>
 
-        <div className="contact-card">
+        <div className="contact-card open-card">
           <ContactForm />
         </div>
       </div>

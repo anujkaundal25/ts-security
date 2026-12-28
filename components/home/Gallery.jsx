@@ -44,7 +44,7 @@ export default function Gallery({ preview }) {
               key={name}
               onClick={() => setCategory(name)}
               aria-pressed={category === name}
-              className={`border border-gold px-4 py-2 ${category === name ? "bg-gold text-white" : ""}`}
+              className={`filter-btn border border-gold px-4 py-2 ${category === name ? "bg-gold text-white" : ""}`}
             >
               {name}
             </button>
@@ -54,7 +54,11 @@ export default function Gallery({ preview }) {
 
       <div className={preview ? "gallery-row" : "grid3"}>
         {photos.map((photo, index) => (
-          <button key={photo.src} onClick={() => setOpenIndex(index)} className="overflow-hidden">
+          <button
+            key={photo.src}
+            onClick={() => setOpenIndex(index)}
+            className="open-image overflow-hidden"
+          >
             <img
               src={photo.src}
               alt={photo.alt}

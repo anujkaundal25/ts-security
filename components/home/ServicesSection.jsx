@@ -4,7 +4,7 @@ import { services } from "@/lib/data";
 
 export default function ServicesSection() {
   return (
-    <section className="navy-section py-12">
+    <section id="services" className="navy-section py-12">
       <CornerSweep className="top-0 left-0" />
       <CornerSweep className="top-0 right-0 -scale-x-100" />
       <Dots className="top-24 right-0" />

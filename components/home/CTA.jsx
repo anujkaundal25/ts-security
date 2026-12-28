@@ -17,11 +17,11 @@ export default function CTA() {
       <CornerCurve className="left-0 h-10 w-40 -scale-x-100" />
       <ShieldOutline className="top-1/2 right-[6%] w-32 -translate-y-1/2" />
 
-      <div className="wrap relative">
+      <div className="wrap open-card relative">
         <h2 className="mb-3 text-3xl md:text-4xl">Looking for Professional Security Services?</h2>
         <p>Let TS Security protect what matters most to you.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-4 sm:gap-6">
-          <Link href="/contact" className="cta-btn cta-btn-gold">
+          <Link href="/#contact" className="cta-btn cta-btn-gold">
             Contact Us
             <ArrowRight size={18} />
           </Link>

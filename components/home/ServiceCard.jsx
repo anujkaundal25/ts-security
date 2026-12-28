@@ -17,7 +17,7 @@ export default function ServiceCard({ service, full }) {
   const Icon = icons[id] ?? GuardIcon;
 
   return (
-    <article id={full ? id : undefined} className="service-card reveal scroll-mt-28">
+    <article id={id} className="service-card open-card">
       <div className="relative aspect-[287/164]">
         <Image
           src={image}
@@ -45,7 +45,7 @@ export default function ServiceCard({ service, full }) {
           </ul>
         )}
 
-        <Link href={full ? "/contact" : `/services#${id}`} className="service-btn mt-auto">
+        <Link href={full ? "/#contact" : `/services-2#${id}`} className="service-btn mt-auto">
           {full ? "Get a Quote" : "Learn More"}
           <ArrowRight size={18} />
         </Link>

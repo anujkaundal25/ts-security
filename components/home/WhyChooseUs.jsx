@@ -17,7 +17,7 @@ const personnel = stats.find(({ label }) => label === "Trained Security Personne
 
 export default function WhyChooseUs() {
   return (
-    <section className="why">
+    <section id="why-us" className="why">
       <Image
         src="/images/gallery-corporate-towers.webp"
         alt=""
@@ -42,7 +42,7 @@ export default function WhyChooseUs() {
 
           <ul className="mt-6 grid gap-x-4 gap-y-4 sm:grid-cols-2">
             {reasons.map((reason) => (
-              <li key={reason} className="flex items-center gap-3">
+              <li key={reason} className="open-card flex items-center gap-3">
                 <CircleCheckBig size={21} strokeWidth={2.75} className="shrink-0 text-[#d9982a]" />
                 {reason}
               </li>
@@ -60,7 +60,7 @@ function WhyPhoto() {
     "M182 8H425Q436 8 432 19L330 290Q318 323 284 323H36Q24 323 28 312L128 45Q142 8 182 8Z";
 
   return (
-    <div className="relative">
+    <div className="open-image relative">
       <svg
         viewBox="0 0 620 330"
         role="img"

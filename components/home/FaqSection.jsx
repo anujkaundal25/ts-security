@@ -38,7 +38,7 @@ export default function FaqSection() {
 
 function FaqItem({ id, question, answer, isOpen, onToggle }) {
   return (
-    <div className="faq-item">
+    <div className="faq-item open-card">
       <h3 className="font-sans">
         <button
           type="button"

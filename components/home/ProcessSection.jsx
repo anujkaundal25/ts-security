@@ -36,7 +36,7 @@ export default function ProcessSection() {
 
 function ProcessCard({ title, text, Icon, isLast }) {
   return (
-    <li className="process-card">
+    <li className="process-card open-card">
       <CardTop />
       <span className="process-badge">
         <Hexagon className="text-[#0a2a4a]" />

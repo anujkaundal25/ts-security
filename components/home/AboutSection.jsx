@@ -18,9 +18,9 @@ const goals = [
 
 export default function AboutSection() {
   return (
-    <section className="about">
+    <section id="about" className="about">
       <div className="wrap grid items-center gap-10 lg:grid-cols-2 xl:gap-16">
-        <SecurityCollage className="w-full" />
+        <SecurityCollage className="open-image w-full" />
 
         <div>
           <p className="script-label flex items-center gap-3">
@@ -37,7 +37,7 @@ export default function AboutSection() {
 
           <div className="about-goals">
             {goals.map(({ title, text, icon }) => (
-              <div key={title} className="about-goal">
+              <div key={title} className="about-goal open-card">
                 <span className="about-icon">{icon}</span>
                 <div>
                   <h3 className="mb-2 uppercase">{title}</h3>
@@ -47,7 +47,7 @@ export default function AboutSection() {
             ))}
           </div>
 
-          <Link href="/about" className="about-btn">
+          <Link href="/about-2" className="about-btn">
             Discover More
           </Link>
         </div>

@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, GraduationCap, Play } from "lucide-react";
 import { PeopleIcon, SupportIcon } from "@/components/home/Icons";
 import { Eyebrow } from "@/components/home/Decor";
+import HeroImage from "@/components/home/HeroImage";
 import Stats from "@/components/home/Stats";
 
 const features = [
@@ -16,7 +16,7 @@ export default function HomeHero() {
     <section className="hero">
       <HeroBackground />
 
-      <div className="wrap relative pt-10 pb-40 md:pb-24 lg:pt-3">
+      <div className="wrap relative hero-content">
         <div className="grid items-center gap-8 lg:grid-cols-[1fr_430px] 2xl:grid-cols-[1fr_560px]">
           <div className="rise">
             <Eyebrow centered className="justify-start! tracking-wider">
@@ -35,12 +35,12 @@ export default function HomeHero() {
             </p>
 
             <div className="mt-6 flex flex-wrap gap-4 sm:gap-7">
-              <Link href="/contact" className="hero-btn hero-btn-gold">
+              <Link href="/#contact" className="hero-btn hero-btn-gold">
                 Get a Free Quote
                 <ArrowRight size={18} />
               </Link>
-              <Link href="/services" className="hero-btn hero-btn-outline">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-midnight">
+              <Link href="/#services" className="hero-btn hero-btn-outline">
+                <span className="hero-play">
                   <Play size={12} fill="currentColor" />
                 </span>
                 Explore Our Services
@@ -57,16 +57,7 @@ export default function HomeHero() {
             </ul>
           </div>
 
-          <Image
-            src="/images/hero-guard.webp"
-            alt="Security guard with arms crossed outside an event venue"
-            width={636}
-            height={668}
-            sizes="(min-width: 1536px) 560px, (min-width: 1024px) 430px, 90vw"
-            quality={75}
-            preload
-            className="mx-auto h-auto w-full max-w-[430px] 2xl:max-w-[560px]"
-          />
+          <HeroImage />
         </div>
       </div>
 

@@ -3,7 +3,9 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { CornerCurve } from "@/components/home/Decor";
 import SocialIcon from "@/components/ui/SocialIcons";
-import { nav, services, site, tel, wa } from "@/lib/data";
+import { nav, services, site, tel } from "@/lib/data";
+
+const quickLinks = [...nav, { label: "Gallery", href: "/gallery-2" }];
 
 export default function Footer() {
   return (
@@ -28,14 +30,15 @@ export default function Footer() {
             <p className="mt-4 mb-5 max-w-72 text-base">
               Bouncers and security services for events, businesses and homes.
             </p>
-            <a href={wa} className="whatsapp-btn">
-              <SocialIcon name="WhatsApp" size={22} />
-              WhatsApp us
-            </a>
+            <div className="flex gap-3">
+              {Object.entries(site.social).map(([name, url]) => (
+                <SocialLink key={name} name={name} url={url} />
+              ))}
+            </div>
           </div>
 
           <FooterColumn title="Quick Links">
-            {nav.map(({ label, href }) => (
+            {quickLinks.map(({ label, href }) => (
               <li key={href}>
                 <Link href={href} className="hover:text-amber">
                   · {label}
@@ -47,7 +50,7 @@ export default function Footer() {
           <FooterColumn title="Our Services">
             {services.map(({ id, title }) => (
               <li key={id}>
-                <Link href={`/services#${id}`} className="hover:text-amber">
+                <Link href={`/#${id}`} className="hover:text-amber">
                   {title}
                 </Link>
               </li>
@@ -77,11 +80,13 @@ export default function Footer() {
 
       <div className="wrap relative flex flex-wrap items-center justify-between gap-4 py-5">
         <p>© 2026 TS Security. All Rights Reserved.</p>
-        <div className="flex flex-wrap items-center gap-4">
-          Follow Us:
-          {Object.entries(site.social).map(([name, url]) => (
-            <SocialLink key={name} name={name} url={url} />
-          ))}
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
+          <Link href="/privacy-policy" className="hover:text-amber">
+            Privacy Policy
+          </Link>
+          <Link href="/terms-and-conditions" className="hover:text-amber">
+            Terms & Conditions
+          </Link>
         </div>
       </div>
     </footer>

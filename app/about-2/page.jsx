@@ -40,7 +40,7 @@ export default function AboutPage() {
     <>
       <Hero title="About TS Security" sub="Committed to Safety. Dedicated to Protection." />
       <InfoSections items={sections} />
-      <SecurityCollage className="wrap my-12" />
+      <SecurityCollage className="wrap open-image my-12" />
       <CTA />
     </>
   );

@@ -29,7 +29,7 @@ function TestimonialCard({ name, role, quote }) {
     .join("");
 
   return (
-    <li className="flex flex-col">
+    <li className="open-card flex flex-col">
       <blockquote className="testimonial-quote">&quot;{quote}&quot;</blockquote>
 
       <div className="flex items-center gap-4 px-7 pt-6">
