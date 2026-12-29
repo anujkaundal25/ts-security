@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Eye, Target } from "lucide-react";
-import SectionTitle from "@/components/about/SectionTitle";
+import SectionTitle from "@/components/ui/SectionTitle";
+import SlantedPhoto from "@/components/ui/SlantedPhoto";
 
 const goals = [
   {
@@ -33,7 +34,13 @@ export default function WhoWeAre() {
           </Link>
         </div>
 
-        <SlantedPhoto />
+        <SlantedPhoto
+          id="who"
+          src="/images/why-event-security.webp"
+          alt="Security officer watching over a crowd at an event"
+          top={-55}
+          height={699}
+        />
       </div>
 
       <ul className="mt-14 grid gap-6 md:grid-cols-2">
@@ -53,41 +60,5 @@ export default function WhoWeAre() {
         ))}
       </ul>
     </section>
-  );
-}
-
-// Slanted photo with a gold edge behind its top left and bottom right corners
-function SlantedPhoto() {
-  const shape = "M150 12H572Q596 12 589 35L482 385Q475 408 451 408H34Q10 408 17 385L119 35Q126 12 150 12Z";
-
-  return (
-    <svg
-      viewBox="0 0 610 424"
-      role="img"
-      aria-label="Security officer watching over a crowd at an event"
-      className="open-image w-full"
-    >
-      <defs>
-        <clipPath id="who-photo">
-          <path d={shape} />
-        </clipPath>
-        <linearGradient id="who-gold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0.1" stopColor="#f5b43c" />
-          <stop offset="0.42" stopColor="#f5b43c" stopOpacity="0" />
-          <stop offset="0.58" stopColor="#f5b43c" stopOpacity="0" />
-          <stop offset="0.9" stopColor="#f5b43c" />
-        </linearGradient>
-      </defs>
-      <path d={shape} fill="none" stroke="url(#who-gold)" strokeWidth="22" />
-      <image
-        href="/images/why-event-security.webp"
-        x="8"
-        y="-50"
-        width="590"
-        height="699"
-        clipPath="url(#who-photo)"
-      />
-      <path d={shape} fill="none" stroke="#fff" strokeWidth="5" />
-    </svg>
   );
 }

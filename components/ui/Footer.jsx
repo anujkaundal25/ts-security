@@ -53,7 +53,7 @@ export default function Footer() {
           <FooterColumn title="Our Services">
             {services.map(({ id, title }) => (
               <li key={id}>
-                <ArrowLink href={`/#${id}`}>{title}</ArrowLink>
+                <ArrowLink href={`/services/${id}`}>{title}</ArrowLink>
               </li>
             ))}
           </FooterColumn>

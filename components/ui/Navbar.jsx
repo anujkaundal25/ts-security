@@ -5,11 +5,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Menu, X } from "lucide-react";
+import { serviceIcons } from "@/components/home/Icons";
 import HeaderShape from "@/components/ui/HeaderShape";
 import MobileMenu from "@/components/ui/MobileMenu";
 import ServicesButton from "@/components/ui/ServicesButton";
 import useHeaderScroll from "@/components/ui/useHeaderScroll";
-import { nav, services, site } from "@/lib/data";
+import { isActive, nav, services, site } from "@/lib/data";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -69,7 +70,7 @@ export default function Navbar() {
                 <Link
                   href={href}
                   onClick={closeMenus}
-                  className={`header-link ${pathname === href ? "header-link-active" : ""}`}
+                  className={`header-link ${isActive(href, pathname) ? "header-link-active" : ""}`}
                 >
                   {label}
                 </Link>
@@ -77,6 +78,7 @@ export default function Navbar() {
                 {href === "/#services" && (
                   <ServicesDropdown
                     isOpen={servicesOpen}
+                    pathname={pathname}
                     onToggle={toggleServices}
                     onSelect={closeMenus}
                   />
@@ -103,20 +105,31 @@ export default function Navbar() {
   );
 }
 
-function ServicesDropdown({ isOpen, onToggle, onSelect }) {
+function ServicesDropdown({ isOpen, pathname, onToggle, onSelect }) {
   return (
     <>
       <ServicesButton isOpen={isOpen} onClick={onToggle} />
 
       <div className={`services-menu ${isOpen ? "services-menu-open" : ""}`}>
-        <ul className="space-y-2 border border-gold bg-white p-3">
-          {services.map(({ id, title }) => (
-            <li key={id}>
-              <Link href={`/#${id}`} onClick={onSelect} className="hover:text-gold">
-                {title}
-              </Link>
-            </li>
-          ))}
+        <ul className="space-y-1 rounded-2xl border border-amber bg-white p-3 shadow-xl shadow-navy/20">
+          {services.map(({ id, title }) => {
+            const Icon = serviceIcons[id];
+            const href = `/services/${id}`;
+            return (
+              <li key={id}>
+                <Link
+                  href={href}
+                  onClick={onSelect}
+                  className={`flex items-center gap-4 rounded-xl p-2.5 transition duration-300 hover:bg-amber/20 ${pathname === href ? "bg-amber/20" : ""}`}
+                >
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-midnight text-amber">
+                    <Icon className="h-6 w-6" />
+                  </span>
+                  {title}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </>

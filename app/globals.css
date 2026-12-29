@@ -153,7 +153,7 @@
   @apply hidden items-center gap-6 font-semibold lg:flex;
 }
 .services-menu {
-  @apply invisible absolute top-10 w-64 opacity-0;
+  @apply invisible absolute top-10 left-1/2 -ml-48 w-96 opacity-0;
   transform: perspective(900px) rotateX(-90deg);
   transform-origin: top;
   transition: all 0.35s ease;
@@ -453,7 +453,15 @@
   }
 }
 
-/* About page */
+/* Privacy Policy and Terms: one card for each topic */
+.legal-card {
+  @apply rounded-2xl bg-white p-6 shadow-md shadow-navy/5 sm:p-8;
+}
+.legal-contact {
+  @apply bg-midnight text-white;
+}
+
+/* About page and the other inner pages */
 .about-badge {
   @apply inline-block rounded-md px-3 py-1.5 text-xs font-bold tracking-wider text-navy uppercase;
 }
@@ -596,6 +604,100 @@
 .form-btn {
   @apply col-span-full flex items-center justify-center gap-2 rounded-md px-6 py-3.5 font-semibold text-white;
   background: linear-gradient(#b97c0c, #96620a);
+}
+/* Service pages: day and night panel, venue plan and example day */
+.day-night {
+  @apply mt-12 grid overflow-hidden rounded-3xl bg-[#fdf1d9] shadow-lg shadow-navy/10 lg:grid-cols-2;
+}
+.shift {
+  @apply p-7 sm:p-10 lg:p-14;
+}
+.shift-icon {
+  @apply text-gold;
+}
+.shift:last-child {
+  @apply text-white;
+  background: radial-gradient(circle at 80% 15%, #0a3158, transparent 55%), #01162c;
+
+  .shift-icon {
+    @apply text-amber;
+  }
+}
+@media (width >= 64rem) {
+  .shift:last-child {
+    margin-left: -4rem;
+    padding-left: 8.5rem;
+    clip-path: polygon(7rem 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+.venue-pin {
+  @apply cursor-pointer;
+}
+.venue-glow {
+  fill: #f5b43c;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.venue-dot {
+  @apply fill-midnight stroke-amber;
+  stroke-width: 3;
+  transition: fill 0.6s ease;
+}
+.venue-pin text {
+  @apply fill-amber font-display;
+}
+.venue-pin-active {
+  .venue-glow {
+    opacity: 0.3;
+  }
+  .venue-dot {
+    @apply fill-amber;
+  }
+  text {
+    @apply fill-midnight;
+  }
+}
+.day-plan {
+  @apply relative mt-8 space-y-10 lg:space-y-6;
+}
+@media (width >= 64rem) {
+  .day-plan::before {
+    content: "";
+    @apply absolute inset-y-0 left-1/2 -ml-0.5 w-1 rounded-full bg-amber;
+  }
+}
+
+/* Contact page: boxed rows with square icons, and the navy quote card */
+.contact-list {
+  @apply mt-6 space-y-3;
+
+  li {
+    @apply items-center rounded-xl border border-navy/10 px-3 py-2.5 shadow-sm shadow-navy/5;
+  }
+  .contact-icon {
+    @apply rounded-lg;
+  }
+  .lucide-phone {
+    fill: currentColor;
+  }
+}
+.quote-card {
+  @apply relative flex flex-col overflow-hidden rounded-3xl p-5 pb-14 text-white sm:p-8 sm:pb-14;
+  background: radial-gradient(circle at 75% 20%, #04264a, transparent 65%), #01162c;
+
+  /* The message box grows to fill the card */
+  form {
+    @apply grow sm:grid-rows-[auto_auto_auto_1fr_auto];
+  }
+  .form-field {
+    @apply text-navy;
+  }
+  .form-btn {
+    --fill: #fff;
+    --fill-text: var(--color-navy);
+    @apply text-navy;
+    background: linear-gradient(100deg, #eda62f, #ffc452);
+  }
 }
 .team {
   @apply py-12 text-white;

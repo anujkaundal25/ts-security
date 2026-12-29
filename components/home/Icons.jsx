@@ -88,3 +88,10 @@ export function SuitIcon({ className }) {
     </svg>
   );
 }
+
+// One icon for each service id in lib/data.js
+export const serviceIcons = {
+  "security-guards": GuardIcon,
+  "personal-security": PeopleIcon,
+  pso: HeadsetIcon,
+};

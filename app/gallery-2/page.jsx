@@ -1,6 +1,7 @@
 import Hero from "@/components/Hero";
 import CTA from "@/components/home/CTA";
 import Gallery from "@/components/home/Gallery";
+import SectionTitle from "@/components/ui/SectionTitle";
 
 const description = "TS Security photo gallery.";
 
@@ -14,10 +15,15 @@ export default function GalleryPage() {
   return (
     <>
       <Hero title="Gallery" sub="Our teams and assignments." />
-      <div className="wrap sec">
-        <Gallery />
-      </div>
-      <CTA />
+      <section className="wrap sec">
+        <SectionTitle badge="Photo Gallery" centered>
+          Security in Every Setting
+        </SectionTitle>
+        <div className="mt-10">
+          <Gallery />
+        </div>
+      </section>
+      <CTA light />
     </>
   );
 }

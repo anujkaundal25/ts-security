@@ -1,4 +1,4 @@
-// Gold badge, heading and short gold line above the About page sections
+// Gold badge, heading and short gold line above the sections of the inner pages
 export default function SectionTitle({ badge, children, centered, dark }) {
   return (
     <div className={centered ? "text-center" : ""}>

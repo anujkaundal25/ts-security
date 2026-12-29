@@ -38,7 +38,7 @@ export default function Gallery({ preview }) {
   return (
     <>
       {!preview && (
-        <div className="flex flex-wrap gap-2 mb-8">
+        <div className="mb-10 flex flex-wrap justify-center gap-3">
           {categories.map((name) => (
             <button
               key={name}
@@ -57,13 +57,18 @@ export default function Gallery({ preview }) {
           <button
             key={photo.src}
             onClick={() => setOpenIndex(index)}
-            className="open-image overflow-hidden rounded-xl"
+            className={`open-image overflow-hidden ${preview ? "rounded-xl" : "rounded-2xl border border-navy/10 bg-white shadow-lg shadow-navy/10"}`}
           >
             <img
               src={photo.src}
               alt={photo.alt}
               className="w-full aspect-[4/3] object-cover transition duration-600 hover:scale-105"
             />
+            {!preview && (
+              <span className="relative block bg-white py-4 font-display text-lg font-bold">
+                {photo.category}
+              </span>
+            )}
           </button>
         ))}
       </div>

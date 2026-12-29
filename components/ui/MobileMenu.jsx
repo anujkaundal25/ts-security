@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import ServicesButton from "@/components/ui/ServicesButton";
-import { nav, services } from "@/lib/data";
+import { isActive, nav, services } from "@/lib/data";
 
 // Phone menu that unfolds like a paper calendar: every row is one folded panel
 export default function MobileMenu({ isOpen, servicesOpen, pathname, onToggleServices, onSelect }) {
@@ -13,7 +13,7 @@ export default function MobileMenu({ isOpen, servicesOpen, pathname, onToggleSer
         <Link
           href={href}
           onClick={onSelect}
-          className={`header-link ${pathname === href ? "header-link-active" : ""}`}
+          className={`header-link ${isActive(href, pathname) ? "header-link-active" : ""}`}
         >
           {label}
         </Link>
@@ -30,7 +30,7 @@ export default function MobileMenu({ isOpen, servicesOpen, pathname, onToggleSer
 
       {services.map(({ id, title }, index) => (
         <FoldPanel key={id} index={index} isOpen={isOpen && servicesOpen} className="fold-service">
-          <Link href={`/#${id}`} onClick={onSelect} className="hover:text-gold">
+          <Link href={`/services/${id}`} onClick={onSelect} className={pathname === `/services/${id}` ? "text-gold" : "hover:text-gold"}>
             {title}
           </Link>
         </FoldPanel>

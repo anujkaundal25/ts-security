@@ -8,10 +8,13 @@ const fields = [
   { name: "name", label: "Full Name", type: "text" },
   { name: "phone", label: "Phone Number", type: "tel", pattern: "[0-9+ ()\\-]{7,18}" },
   { name: "email", label: "Email Address", type: "email" },
-  { name: "location", label: "Location", type: "text" },
+  { name: "location", label: "Location", type: "text", optional: true },
 ];
 
-export default function ContactForm() {
+// marked: puts * on the required fields and makes the location and message optional (Contact page)
+export default function ContactForm({ marked }) {
+  const star = marked ? " *" : "";
+
   const [sending, setSending] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -41,14 +44,14 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="grid content-start gap-4 sm:grid-cols-2">
-      {fields.map(({ name, label, type, pattern }) => (
+      {fields.map(({ name, label, type, pattern, optional }) => (
         <input
           key={name}
           name={name}
           type={type}
-          required
+          required={!(marked && optional)}
           pattern={pattern}
-          placeholder={label}
+          placeholder={marked && optional ? label : label + star}
           aria-label={label}
           className="form-field"
         />
@@ -57,18 +60,20 @@ export default function ContactForm() {
       <SelectField
         name="requirement"
         label="Event / Security Requirement"
+        star={star}
         options={[...industries, "Other"]}
       />
       <SelectField
         name="service"
         label="Select a Service"
+        star={star}
         options={services.map(({ title }) => title)}
       />
 
       <textarea
         name="message"
-        rows="4"
-        required
+        rows={marked ? 8 : 4}
+        required={!marked}
         placeholder="Message"
         aria-label="Message"
         className="form-field col-span-full"
@@ -85,10 +90,10 @@ export default function ContactForm() {
   );
 }
 
-function SelectField({ name, label, options }) {
+function SelectField({ name, label, star, options }) {
   return (
     <select name={name} required aria-label={label} defaultValue="" className="form-field">
-      <option value="">{label}</option>
+      <option value="">{label + star}</option>
       {options.map((option) => (
         <option key={option}>{option}</option>
       ))}

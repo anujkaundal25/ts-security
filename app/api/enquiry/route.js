@@ -1,4 +1,5 @@
-const requiredFields = ["name", "phone", "email", "service", "requirement", "location", "message"];
+const requiredFields = ["name", "phone", "email", "service", "requirement"];
+const optionalFields = ["location", "message"];
 const maxLength = 2000;
 const emailPattern = /^\S+@\S+\.\S+$/;
 
@@ -7,10 +8,10 @@ function fail(error, status) {
 }
 
 function isValid(data) {
-  const fieldsAreValid = requiredFields.every((field) => {
-    const value = data?.[field];
-    return typeof value === "string" && value.trim() && value.length <= maxLength;
-  });
+  const isText = (field) => typeof data?.[field] === "string" && data[field].length <= maxLength;
+  const fieldsAreValid =
+    [...requiredFields, ...optionalFields].every(isText) &&
+    requiredFields.every((field) => data[field].trim());
   return fieldsAreValid && emailPattern.test(data.email);
 }
 

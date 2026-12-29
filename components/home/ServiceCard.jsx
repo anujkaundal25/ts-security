@@ -1,20 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { GuardIcon, HeadsetIcon, PeopleIcon } from "@/components/home/Icons";
+import { GuardIcon, serviceIcons } from "@/components/home/Icons";
 import { Hexagon } from "@/components/home/Decor";
-
-// One icon for each service id in lib/data.js
-const icons = {
-  "security-guards": GuardIcon,
-  "personal-security": PeopleIcon,
-  pso: HeadsetIcon,
-};
 
 // full: also lists the duties (Services page)
 export default function ServiceCard({ service, full }) {
   const { id, title, text, duties, image, alt } = service;
-  const Icon = icons[id] ?? GuardIcon;
+  const Icon = serviceIcons[id] ?? GuardIcon;
 
   return (
     <article id={id} className="service-card open-card">
@@ -45,7 +38,7 @@ export default function ServiceCard({ service, full }) {
           </ul>
         )}
 
-        <Link href={full ? "/#contact" : `/services-2#${id}`} className="service-btn mt-auto">
+        <Link href={full ? "/#contact" : `/services/${id}`} className="service-btn mt-auto">
           {full ? "Get a Quote" : "Learn More"}
           <ArrowRight size={18} />
         </Link>

@@ -1,5 +1,6 @@
 import { ArrowRight, CalendarCheck, ClipboardCheck, ShieldCheck, TriangleAlert, Users } from "lucide-react";
-import SectionTitle from "@/components/about/SectionTitle";
+import LightWaves from "@/components/ui/LightWaves";
+import SectionTitle from "@/components/ui/SectionTitle";
 
 const steps = [
   {
@@ -32,7 +33,7 @@ const steps = [
 export default function HowWeWork() {
   return (
     <section id="how-we-work" className="work">
-      <WorkWaves />
+      <LightWaves />
 
       <div className="wrap relative">
         <SectionTitle badge="Our Process" centered>
@@ -68,21 +69,5 @@ export default function HowWeWork() {
         </ol>
       </div>
     </section>
-  );
-}
-
-// Soft grey waves behind the cards
-function WorkWaves() {
-  return (
-    <svg
-      viewBox="0 0 1440 700"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-      className="absolute inset-0 h-full w-full"
-    >
-      <path d="M0 180Q160 60 520 90Q260 130 0 330Z" fill="#e6eaf0" />
-      <path d="M1440 60Q1300 190 980 220Q1260 240 1440 170Z" fill="#e6eaf0" />
-      <path d="M1440 480Q1240 640 860 700H1440Z" fill="#e3e7ee" />
-    </svg>
   );
 }
