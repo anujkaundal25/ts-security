@@ -597,10 +597,11 @@
 .contact-link {
   @apply relative block;
 }
-/* A gold hexagon with a dark blue one inside it, so the gold shows as a border */
+/* A gold hexagon with a white one inside it, so the gold shows as a border */
 .contact-hexagon {
   --hexagon: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  @apply relative isolate flex h-15 w-13 items-center justify-center text-white;
+  @apply relative isolate flex h-15 w-13 items-center justify-center;
+  color: #032447; /* icon */
   background: #d09122; /* border */
   clip-path: var(--hexagon);
   transition: scale 0.4s ease;
@@ -612,7 +613,7 @@
   &::before {
     content: "";
     @apply absolute inset-[2px] -z-10;
-    background: #032447;
+    background: #fff;
     clip-path: var(--hexagon);
   }
 }
