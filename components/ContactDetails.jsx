@@ -1,7 +1,7 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import EmailText from "@/components/ui/EmailText";
 import SocialIcon from "@/components/ui/SocialIcons";
-import { site, tel, tel2, wa } from "@/lib/data";
+import { mapsLink, site, tel, tel2, wa } from "@/lib/data";
 
 const WhatsApp = ({ size }) => <SocialIcon name="WhatsApp" size={size} />;
 
@@ -17,7 +17,7 @@ const details = [
     href: `mailto:${site.email2}`,
     Icon: Mail,
   },
-  { label: "Visit Us", value: site.address, Icon: MapPin },
+  { label: "Visit Us", value: site.address, href: mapsLink, Icon: MapPin },
   { label: "Working Hours", value: site.hours, Icon: Clock, fullOnly: true },
 ].filter(({ value }) => value);
 

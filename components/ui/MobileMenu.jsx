@@ -5,7 +5,7 @@ import { isActive, nav, services } from "@/lib/data";
 
 // Phone menu that unfolds like a paper calendar: every row is one folded panel
 export default function MobileMenu({ isOpen, servicesOpen, pathname, onToggleServices, onSelect }) {
-  const servicesIndex = nav.findIndex(({ href }) => href === "/#services");
+  const servicesIndex = nav.findIndex(({ href }) => href === "/services");
 
   function renderLink({ label, href }, index) {
     return (
@@ -41,7 +41,7 @@ export default function MobileMenu({ isOpen, servicesOpen, pathname, onToggleSer
         .map((item, index) => renderLink(item, servicesIndex + 1 + index))}
 
       <FoldPanel index={nav.length} isOpen={isOpen}>
-        <Link href="/#contact" onClick={onSelect} className="nav-btn">
+        <Link href="/contact" onClick={onSelect} className="nav-btn">
           Get a Quote
           <ArrowRight size={18} />
         </Link>

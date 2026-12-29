@@ -35,11 +35,11 @@ export default function HomeHero() {
             </p>
 
             <div className="mt-6 flex flex-wrap gap-4 sm:gap-7">
-              <Link href="/#contact" className="hero-btn hero-btn-gold">
+              <Link href="/contact" className="hero-btn hero-btn-gold">
                 Get a Free Quote
                 <ArrowRight size={18} />
               </Link>
-              <Link href="/#services" className="hero-btn hero-btn-outline">
+              <Link href="/services" className="hero-btn hero-btn-outline">
                 <span className="hero-play">
                   <Play size={12} fill="currentColor" />
                 </span>

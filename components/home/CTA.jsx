@@ -31,7 +31,7 @@ export default function CTA({ light }) {
         <h2 className="mb-3 md:text-4xl">Looking for Professional Security Services?</h2>
         <p>Let TS Security protect what matters most to you.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-4 sm:gap-6">
-          <Link href="/#contact" className="cta-btn cta-btn-gold">
+          <Link href="/contact" className="cta-btn cta-btn-gold">
             Contact Us
             <ArrowRight size={18} />
           </Link>

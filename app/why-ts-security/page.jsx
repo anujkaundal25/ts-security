@@ -72,7 +72,7 @@ function Intro() {
           the right people in the right positions.
         </p>
         <div className="mt-8 flex flex-wrap gap-4">
-          <Link href="/#contact" className="hero-btn hero-btn-gold">
+          <Link href="/contact" className="hero-btn hero-btn-gold">
             Get a Free Quote
             <ArrowRight size={18} />
           </Link>

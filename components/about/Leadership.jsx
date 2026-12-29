@@ -21,7 +21,7 @@ export default function Leadership() {
             Our leadership stays involved from the first conversation to the end of the job. We
             choose the right people, brief them well and stay in touch with you throughout.
           </p>
-          <Link href="/#contact" className="hero-btn hero-btn-gold mt-8">
+          <Link href="/contact" className="hero-btn hero-btn-gold mt-8">
             Talk to Our Team
             <ArrowRight size={18} />
           </Link>

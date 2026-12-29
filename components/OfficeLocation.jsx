@@ -3,9 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import OfficeMap from "@/components/OfficeMap";
-import { site } from "@/lib/data";
-
-const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`;
+import { mapsLink, site } from "@/lib/data";
 
 // Map with the address card and an office label in the middle (Contact page)
 export default function OfficeLocation() {

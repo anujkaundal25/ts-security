@@ -4,12 +4,12 @@ import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { CornerCurve } from "@/components/home/Decor";
 import EmailText from "@/components/ui/EmailText";
 import SocialIcon from "@/components/ui/SocialIcons";
-import { nav, services, site, tel, tel2 } from "@/lib/data";
+import { mapsLink, nav, services, site, tel, tel2 } from "@/lib/data";
 
 // Services have their own column, so they are left out here
 const quickLinks = [
   ...nav.filter(({ label }) => label !== "Services"),
-  { label: "Gallery", href: "/gallery-2" },
+  { label: "Gallery", href: "/gallery" },
 ];
 
 export default function Footer() {
@@ -20,10 +20,10 @@ export default function Footer() {
 
         <div className="wrap relative grid gap-10 py-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_1.4fr_1.2fr] lg:gap-0">
           <div className="lg:pr-8">
-            <div className="flex items-center gap-4">
+            <Link href="/" className="inline-block">
               <Image
                 src={site.logo}
-                alt=""
+                alt="TS Security home"
                 width={80}
                 height={80}
                 className="h-35 w-35 rounded-md bg-white object-cover p-1"
@@ -31,7 +31,7 @@ export default function Footer() {
               {/* <p className="font-display text-2xl font-bold">
                 TS <span className="text-amber">Security</span>
               </p> */}
-            </div>
+            </Link>
             <p className="mt-4 mb-5 max-w-72 text-base">
               Bouncers and security services for events, businesses and homes.
             </p>
@@ -83,9 +83,11 @@ export default function Footer() {
                 <EmailText email={site.email2} />
               </a>
             </li>
-            <li className="flex items-start gap-2.5">
-              <MapPin size={20} className="mt-0.5 shrink-0 fill-amber text-midnight" />
-              {site.address}
+            <li>
+              <a href={mapsLink} className="footer-link items-start!">
+                <MapPin size={20} className="mt-0.5 shrink-0 fill-amber text-midnight" />
+                {site.address}
+              </a>
             </li>
           </FooterColumn>
         </div>

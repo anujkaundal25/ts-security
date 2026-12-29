@@ -80,7 +80,7 @@ export default function Navbar() {
               <li
                 key={href}
                 className="relative flex items-center"
-                {...(href === "/#services" && {
+                {...(href === "/services" && {
                   onPointerEnter: (event) => hoverServices(event, true),
                   onPointerLeave: (event) => hoverServices(event, false),
                 })}
@@ -93,7 +93,7 @@ export default function Navbar() {
                   {label}
                 </Link>
 
-                {href === "/#services" && (
+                {href === "/services" && (
                   <ServicesDropdown
                     isOpen={servicesOpen}
                     pathname={pathname}
@@ -105,7 +105,7 @@ export default function Navbar() {
             ))}
           </ul>
 
-          <Link href="/#contact" onClick={closeMenus} className="nav-btn">
+          <Link href="/contact" onClick={closeMenus} className="nav-btn">
             Get a Quote
             <ArrowRight size={18} />
           </Link>

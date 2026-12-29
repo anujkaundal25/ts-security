@@ -38,7 +38,7 @@ export default function ServiceCard({ service, full }) {
           </ul>
         )}
 
-        <Link href={full ? "/#contact" : `/services/${id}`} className="service-btn mt-auto">
+        <Link href={full ? "/contact" : `/services/${id}`} className="service-btn mt-auto">
           {full ? "Get a Quote" : "Learn More"}
           <ArrowRight size={18} />
         </Link>
