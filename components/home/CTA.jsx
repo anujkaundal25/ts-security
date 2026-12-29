@@ -4,18 +4,28 @@ import { ArrowRight, Phone } from "lucide-react";
 import { CornerCurve, ShieldOutline } from "@/components/home/Decor";
 import { tel } from "@/lib/data";
 
-export default function CTA() {
+// light: white version with gold curves (About page)
+export default function CTA({ light }) {
   return (
-    <section className="cta">
-      <Image
-        src="/images/footer-guard.webp"
-        alt=""
-        width={861}
-        height={1005}
-        className="cta-guard"
-      />
-      <CornerCurve className="left-0 h-10 w-40 -scale-x-100" />
-      <ShieldOutline className="top-1/2 right-[6%] w-32 -translate-y-1/2" />
+    <section className={`cta ${light ? "cta-light" : ""}`}>
+      {light ? (
+        <>
+          <CornerCurve className="left-0 h-20 w-40 -scale-x-100 lg:h-36 lg:w-80" />
+          <CornerCurve className="right-0 h-20 w-40 lg:h-36 lg:w-80" />
+        </>
+      ) : (
+        <>
+          <Image
+            src="/images/footer-guard.webp"
+            alt=""
+            width={861}
+            height={1005}
+            className="cta-guard"
+          />
+          <CornerCurve className="left-0 h-10 w-40 -scale-x-100" />
+          <ShieldOutline className="top-1/2 right-[6%] w-32 -translate-y-1/2" />
+        </>
+      )}
 
       <div className="wrap open-card relative">
         <h2 className="mb-3 md:text-4xl">Looking for Professional Security Services?</h2>
