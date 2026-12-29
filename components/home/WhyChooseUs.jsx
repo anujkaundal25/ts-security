@@ -32,7 +32,7 @@ export default function WhyChooseUs() {
 
         <div>
           <Eyebrow>Why Choose Us</Eyebrow>
-          <h2 className="mt-3 mb-4 leading-tight uppercase md:text-4xl">
+          <h2 className="mt-3 mb-4">
             Dedicated Team With <span className="gold-text block">On-Time Response</span>
           </h2>
           <p className="max-w-2xl text-navy/80">

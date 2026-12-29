@@ -4,15 +4,15 @@ import { services } from "@/lib/data";
 
 export default function ServicesSection() {
   return (
-    <section id="services" className="navy-section py-12">
+    <section id="services" className="navy-section py-16 md:py-20">
       <CornerSweep className="top-0 left-0" />
       <CornerSweep className="top-0 right-0 -scale-x-100" />
       <Dots className="top-24 right-0" />
 
       <div className="wrap relative">
-        <div className="mb-8 text-center">
+        <div className="mb-10 text-center">
           <Eyebrow centered>What We Offer</Eyebrow>
-          <h2 className="mt-1 mb-1 text-4xl md:text-5xl">Our Services</h2>
+          <h2 className="mt-3 mb-3">Our Services</h2>
           <p>Comprehensive security solutions for people, properties, businesses and events.</p>
         </div>
 

@@ -12,12 +12,10 @@ export default function FaqSection() {
   return (
     <section className="faq">
       <div className="wrap">
-        <div className="mb-8 text-center">
-          <Eyebrow centered className="text-gold">
-            FAQ
-          </Eyebrow>
-          <h2 className="mt-1 mb-1 text-4xl md:text-5xl">Frequently Asked Questions</h2>
-          <p>Quick answers about our security services.</p>
+        <div className="mb-10 text-center">
+          <Eyebrow centered>FAQ</Eyebrow>
+          <h2 className="mt-3 mb-3">Frequently Asked Questions</h2>
+          <p className="text-navy/80">Quick answers about our security services.</p>
         </div>
 
         <div className="grid items-start gap-3 lg:grid-cols-2 lg:gap-x-6">

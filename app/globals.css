@@ -24,7 +24,7 @@
     @apply text-5xl md:text-7xl;
   }
   h2 {
-    @apply text-3xl md:text-5xl mb-6;
+    @apply text-3xl leading-tight md:text-[2.6rem] mb-6;
   }
   h3 {
     @apply text-2xl;
@@ -34,15 +34,11 @@
 .wrap {
   @apply mx-auto w-full max-w-[120rem] px-5 lg:px-12 xl:px-23;
 }
-/* Small italic label above a heading (About and Testimonials) */
-.script-label {
-  @apply text-lg font-semibold tracking-wide text-gold italic;
-}
 .sec {
   @apply py-16 md:py-24;
 }
 .btn {
-  @apply inline-block rounded-sm bg-gold px-6 py-3 font-semibold text-white;
+  @apply inline-flex items-center gap-2 rounded-md bg-gold px-6 py-3 font-semibold text-white;
 }
 .alt {
   @apply bg-transparent border border-gold;
@@ -369,7 +365,7 @@
 
 /* About section */
 .about {
-  @apply bg-white py-14;
+  @apply bg-white py-16 md:py-20;
 }
 .about-goals {
   @apply mt-8 grid gap-8 border-t border-navy/40 pt-8 sm:grid-cols-2 sm:gap-0 sm:divide-x sm:divide-navy/40 sm:pt-0;
@@ -378,10 +374,10 @@
   @apply flex items-start gap-4 sm:pt-10 sm:first:pr-6 sm:last:pl-8;
 }
 .about-icon {
-  @apply flex h-14 w-14 shrink-0 items-center justify-center bg-gold text-midnight;
+  @apply flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-midnight text-amber;
 }
 .about-btn {
-  @apply mt-10 inline-block bg-gold px-8 py-3.5 font-semibold tracking-wider text-white uppercase;
+  @apply mt-8 inline-flex items-center gap-2 rounded-md bg-gold px-7 py-3 font-semibold text-white;
 }
 .about-gold {
   @apply block pb-1;
@@ -392,7 +388,7 @@
 
 /* Why choose us */
 .why {
-  @apply relative overflow-hidden py-12;
+  @apply relative overflow-hidden py-16 md:py-20;
   background: linear-gradient(#fff, #f1f3f6);
 }
 .why-towers {
@@ -418,7 +414,7 @@
 
 /* Process section */
 .process {
-  @apply relative overflow-hidden pt-12 pb-20;
+  @apply relative overflow-hidden pt-16 pb-24 md:pt-20;
   background: #f8f9fb;
 }
 .process-card {
@@ -459,7 +455,7 @@
 
 /* Testimonials */
 .testimonials {
-  @apply py-16;
+  @apply py-16 md:py-20;
   background: url("/images/world-map.svg") top center / contain no-repeat content-box border-box
     #fff;
 }
@@ -467,12 +463,12 @@
   @apply mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-[repeat(auto-fit,minmax(17rem,1fr))];
 }
 .testimonial-quote {
-  @apply relative grow border border-navy bg-[#f4f4f4] px-7 py-8 text-lg leading-relaxed text-navy/85 italic;
+  @apply relative grow rounded-xl border border-navy/20 bg-[#f6f7f9] px-7 py-7 leading-relaxed text-navy/85;
 }
 /* Small pointer from the quote to the client */
 .testimonial-quote::after {
   content: "";
-  @apply absolute -bottom-2 left-11 h-4 w-4 rotate-45 border-r border-b border-navy bg-[#f4f4f4];
+  @apply absolute -bottom-2 left-11 h-4 w-4 rotate-45 border-r border-b border-navy/20 bg-[#f6f7f9];
 }
 .testimonial-avatar {
   @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-semibold text-amber;
@@ -485,7 +481,7 @@
 
 /* Call to action and footer */
 .cta {
-  @apply relative overflow-hidden border-b border-gold bg-midnight py-12 text-center text-white;
+  @apply relative overflow-hidden border-b border-gold bg-midnight py-14 text-center text-white;
 }
 .cta-guard {
   @apply absolute bottom-0 left-[3%] hidden h-full w-auto lg:block;
@@ -549,7 +545,7 @@
   @apply flex flex-col items-center gap-3 rounded-2xl border border-white/25 bg-midnight px-3 py-6 text-center;
 }
 .contact {
-  @apply py-14;
+  @apply py-16 md:py-20;
   background: #fafafc;
 }
 .contact-icon {
@@ -574,9 +570,17 @@
   @apply rounded-2xl border border-gold/30 bg-white p-6 shadow-md;
 }
 
+/* Inner pages: reasons, values and steps */
+.info-card {
+  @apply rounded-xl border border-navy/15 bg-white p-6;
+}
+.info-icon {
+  @apply mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-midnight text-amber;
+}
+
 /* FAQ section */
 .faq {
-  @apply py-11;
+  @apply py-16 md:py-20;
   background: #fbfbfd;
 }
 .faq-item {
@@ -591,7 +595,7 @@
 
 /* Floating Call, WhatsApp and Email icons */
 .floating-contact {
-  @apply fixed right-3 bottom-4 z-30 flex flex-col gap-4 lg:right-5 lg:bottom-6;
+  @apply fixed right-2 bottom-4 z-30 flex flex-col gap-2 lg:right-5 lg:gap-4 lg:bottom-6;
   filter: drop-shadow(0 5px 10px #01162c66);
 }
 .contact-link {
@@ -600,7 +604,7 @@
 /* A gold hexagon with a white one inside it, so the gold shows as a border */
 .contact-hexagon {
   --hexagon: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  @apply relative isolate flex h-15 w-13 items-center justify-center;
+  @apply relative isolate flex h-12 w-10.5 items-center justify-center lg:h-15 lg:w-13;
   color: #032447; /* icon */
   background: #d09122; /* border */
   clip-path: var(--hexagon);

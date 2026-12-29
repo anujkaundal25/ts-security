@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/home/Decor";
 import { testimonials } from "@/lib/data";
 
 export default function TestimonialsSection() {
@@ -7,9 +8,9 @@ export default function TestimonialsSection() {
         <QuoteMark />
 
         <div className="text-center">
-          <p className="script-label">Testimonials</p>
-          <h2 className="mt-3 mb-4 uppercase">Our Clients Reviews</h2>
-          <p className="text-navy/70">What our clients say about working with TS Security.</p>
+          <Eyebrow centered>Testimonials</Eyebrow>
+          <h2 className="mt-3 mb-3">What Our Clients Say</h2>
+          <p className="text-navy/80">Feedback from the people and businesses we protect.</p>
         </div>
 
         <ul className="testimonial-list">
@@ -30,7 +31,7 @@ function TestimonialCard({ name, role, quote }) {
 
   return (
     <li className="open-card flex flex-col">
-      <blockquote className="testimonial-quote">&quot;{quote}&quot;</blockquote>
+      <blockquote className="testimonial-quote">“{quote}”</blockquote>
 
       <div className="flex items-center gap-4 px-7 pt-6">
         <span aria-hidden="true" className="testimonial-avatar">

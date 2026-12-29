@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { CornerCurve } from "@/components/home/Decor";
 import SocialIcon from "@/components/ui/SocialIcons";
-import { nav, services, site, tel } from "@/lib/data";
+import { nav, services, site, tel, tel2 } from "@/lib/data";
 
 // Services have their own column, so they are left out here
 const quickLinks = [
@@ -65,13 +65,19 @@ export default function Footer() {
               </a>
             </li>
             <li>
+              <a href={tel2} className="footer-link">
+                <Phone size={19} className="shrink-0 fill-amber text-amber" />
+                {site.phone2}
+              </a>
+            </li>
+            <li>
               <a href={`mailto:${site.email}`} className="footer-link">
                 <Mail size={20} className="shrink-0 text-amber" />
                 {site.email}
               </a>
             </li>
-            <li className="flex items-center gap-2.5">
-              <MapPin size={20} className="shrink-0 fill-amber text-midnight" />
+            <li className="flex items-start gap-2.5">
+              <MapPin size={20} className="mt-0.5 shrink-0 fill-amber text-midnight" />
               {site.address}
             </li>
           </FooterColumn>

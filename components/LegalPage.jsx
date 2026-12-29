@@ -1,5 +1,5 @@
 import Hero from "@/components/Hero";
-import { site, tel } from "@/lib/data";
+import { site, tel, tel2 } from "@/lib/data";
 
 // Shared layout of the Privacy Policy and Terms & Conditions pages
 export default function LegalPage({ title, intro, sections }) {
@@ -33,6 +33,10 @@ export default function LegalPage({ title, intro, sections }) {
               Phone:{" "}
               <a href={tel} className="text-gold hover:underline">
                 {site.phone}
+              </a>
+              {", "}
+              <a href={tel2} className="text-gold hover:underline">
+                {site.phone2}
               </a>
               <br />
               Email:{" "}

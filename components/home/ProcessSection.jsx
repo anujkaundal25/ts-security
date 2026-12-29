@@ -17,7 +17,7 @@ export default function ProcessSection() {
 
       <div className="wrap relative text-center">
         <Eyebrow centered>Our Process</Eyebrow>
-        <h2 className="mt-2 mb-2 text-3xl md:text-5xl">
+        <h2 className="mt-3 mb-3">
           A Simple & <span className="gold-text">Transparent</span> Process
         </h2>
         <p className="text-navy/80">

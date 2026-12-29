@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LocateFixed } from "lucide-react";
+import { Eyebrow } from "@/components/home/Decor";
 import { SuitIcon } from "@/components/home/Icons";
 import SecurityCollage from "@/components/home/SecurityCollage";
 
@@ -23,14 +24,11 @@ export default function AboutSection() {
         <SecurityCollage className="open-image w-full" />
 
         <div>
-          <p className="script-label flex items-center gap-3">
-            <span className="h-0.5 w-12 bg-gold" />
-            About Us
-          </p>
-          <h2 className="mt-4 mb-6 leading-tight uppercase md:text-[2.6rem]">
+          <Eyebrow>About Us</Eyebrow>
+          <h2 className="mt-3 mb-4">
             Your Trusted Partner in Safety & Protection
           </h2>
-          <p className="leading-relaxed text-navy/70">
+          <p className="leading-relaxed text-navy/80">
             We are committed to providing professional, disciplined, reliable and well-trained
             security personnel.
           </p>
@@ -40,7 +38,7 @@ export default function AboutSection() {
               <div key={title} className="about-goal open-card">
                 <span className="about-icon">{icon}</span>
                 <div>
-                  <h3 className="mb-2 uppercase">{title}</h3>
+                  <h3 className="mb-2">{title}</h3>
                   <p className="leading-relaxed">{text}</p>
                 </div>
               </div>

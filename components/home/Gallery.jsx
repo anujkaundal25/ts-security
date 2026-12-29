@@ -44,7 +44,7 @@ export default function Gallery({ preview }) {
               key={name}
               onClick={() => setCategory(name)}
               aria-pressed={category === name}
-              className={`filter-btn border border-gold px-4 py-2 ${category === name ? "bg-gold text-white" : ""}`}
+              className={`filter-btn rounded-md border border-gold px-4 py-2 ${category === name ? "bg-gold text-white" : ""}`}
             >
               {name}
             </button>
@@ -57,7 +57,7 @@ export default function Gallery({ preview }) {
           <button
             key={photo.src}
             onClick={() => setOpenIndex(index)}
-            className="open-image overflow-hidden"
+            className="open-image overflow-hidden rounded-xl"
           >
             <img
               src={photo.src}

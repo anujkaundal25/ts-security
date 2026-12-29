@@ -8,7 +8,7 @@ const icons = [CalendarDays, Martini, Building2, House, Crown, LockKeyhole];
 
 export default function IndustriesSection() {
   return (
-    <section className="navy-section py-10">
+    <section className="navy-section py-16 md:py-20">
       <Image
         src="/images/cta-guard.webp"
         alt=""
@@ -19,8 +19,8 @@ export default function IndustriesSection() {
       <CornerCurve className="right-0 h-14 w-40 lg:h-20 lg:w-60" />
 
       <div className="wrap relative">
-        <div className="mb-6 text-center">
-          <h2 className="mb-1 text-2xl text-amber uppercase md:text-3xl">Industries We Protect</h2>
+        <div className="mb-10 text-center">
+          <h2 className="mb-3">Industries We Protect</h2>
           <p>Security solutions tailored for a wide range of sectors.</p>
         </div>
 
