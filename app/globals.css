@@ -153,7 +153,7 @@
   @apply hidden items-center gap-6 font-semibold lg:flex;
 }
 .services-menu {
-  @apply invisible absolute top-10 left-1/2 -ml-48 w-96 opacity-0;
+  @apply invisible absolute top-full left-1/2 -ml-54 w-108 pt-3 opacity-0; /* the padding keeps the mouse inside on its way down */
   transform: perspective(900px) rotateX(-90deg);
   transform-origin: top;
   transition: all 0.35s ease;
@@ -664,6 +664,52 @@
   .day-plan::before {
     content: "";
     @apply absolute inset-y-0 left-1/2 -ml-0.5 w-1 rounded-full bg-amber;
+  }
+}
+
+/* Security Guards page: photo panels, the first one is open until the mouse is over another */
+.places {
+  @apply mt-12 flex flex-col gap-4 lg:h-[30rem] lg:flex-row;
+}
+.place {
+  @apply relative flex min-h-80 items-end overflow-hidden rounded-3xl text-white lg:min-h-0 lg:min-w-0;
+  outline-offset: 4px;
+
+  &::after {
+    content: "";
+    @apply absolute inset-0;
+    background: linear-gradient(transparent 25%, #01162ce6 75%);
+  }
+}
+.place-text {
+  @apply relative z-10 m-6 border-l-4 border-amber py-1 pl-5 lg:m-5 lg:min-w-0 lg:pl-3;
+
+  p {
+    @apply mt-3 max-w-md;
+  }
+}
+@media (width >= 64rem) {
+  .place {
+    flex: 1 1 0;
+    transition: flex-grow 0.6s ease;
+  }
+  .place-text p {
+    @apply w-72 xl:w-96;
+    max-height: 0;
+    margin-top: 0;
+    opacity: 0;
+    transition: all 0.6s ease;
+  }
+  .places:not(:hover, :focus-within) .place:first-child,
+  .place:hover,
+  .places:not(:hover) .place:focus {
+    flex-grow: 2.4;
+
+    .place-text p {
+      max-height: 8rem;
+      margin-top: 0.75rem;
+      opacity: 1;
+    }
   }
 }
 

@@ -1,11 +1,11 @@
-import { Building2, CalendarDays, Crosshair, House, LockKeyhole, ShieldCheck, Store, Warehouse } from "lucide-react";
+import { Crosshair, ShieldCheck } from "lucide-react";
 import Hero from "@/components/Hero";
 import CTA from "@/components/home/CTA";
 import DayNight from "@/components/services/DayNight";
+import GuardedPlaces from "@/components/services/GuardedPlaces";
 import OtherServices from "@/components/services/OtherServices";
 import ServiceIntro from "@/components/services/ServiceIntro";
 import LightWaves from "@/components/ui/LightWaves";
-import NavyCards from "@/components/ui/NavyCards";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { services } from "@/lib/data";
 
@@ -34,15 +34,6 @@ const types = [
   },
 ];
 
-const places = [
-  { name: "Offices & Businesses", Icon: Building2 },
-  { name: "Residential Properties", Icon: House },
-  { name: "Shops & Showrooms", Icon: Store },
-  { name: "Warehouses & Sites", Icon: Warehouse },
-  { name: "Events & Concerts", Icon: CalendarDays },
-  { name: "Private Functions", Icon: LockKeyhole },
-];
-
 export default function SecurityGuardsPage() {
   return (
     <>
@@ -56,12 +47,7 @@ export default function SecurityGuardsPage() {
       />
       <DayNight />
       <GuardTypes />
-      <NavyCards
-        badge="Where We Work"
-        title="Places We Guard"
-        text="From a single gate to a large site, we plan the posts around the way your place works."
-        items={places}
-      />
+      <GuardedPlaces />
       <OtherServices current={service.id} />
       <CTA light />
     </>

@@ -25,6 +25,17 @@ export default function Navbar() {
     setServicesOpen(!servicesOpen);
   }
 
+  // The services list opens while the mouse is over "Services" (touch screens use the arrow)
+  function hoverServices(event, isOver) {
+    if (event.pointerType === "mouse") setServicesOpen(isOver);
+  }
+
+  // With a mouse the list is already open, so a click on the arrow must not close it
+  function clickServices(event) {
+    if (event.nativeEvent.pointerType === "mouse") setServicesOpen(true);
+    else toggleServices();
+  }
+
   // The header stays in place, so the closing animation can be seen
   function closeMenus() {
     showHeader();
@@ -66,7 +77,14 @@ export default function Navbar() {
         <div className="header-menu">
           <ul className="flex gap-7">
             {nav.map(({ label, href }) => (
-              <li key={href} className="relative flex items-center">
+              <li
+                key={href}
+                className="relative flex items-center"
+                {...(href === "/#services" && {
+                  onPointerEnter: (event) => hoverServices(event, true),
+                  onPointerLeave: (event) => hoverServices(event, false),
+                })}
+              >
                 <Link
                   href={href}
                   onClick={closeMenus}
@@ -79,7 +97,7 @@ export default function Navbar() {
                   <ServicesDropdown
                     isOpen={servicesOpen}
                     pathname={pathname}
-                    onToggle={toggleServices}
+                    onToggle={clickServices}
                     onSelect={closeMenus}
                   />
                 )}
