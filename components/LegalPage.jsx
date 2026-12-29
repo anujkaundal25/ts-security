@@ -1,4 +1,5 @@
 import Hero from "@/components/Hero";
+import EmailText from "@/components/ui/EmailText";
 import { site, tel, tel2 } from "@/lib/data";
 
 // Shared layout of the Privacy Policy and Terms & Conditions pages
@@ -42,6 +43,10 @@ export default function LegalPage({ title, intro, sections }) {
               Email:{" "}
               <a href={`mailto:${site.email}`} className="text-gold hover:underline">
                 {site.email}
+              </a>
+              {", "}
+              <a href={`mailto:${site.email2}`} className="text-gold hover:underline">
+                <EmailText email={site.email2} />
               </a>
             </p>
           </section>

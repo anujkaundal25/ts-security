@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { CornerCurve } from "@/components/home/Decor";
+import EmailText from "@/components/ui/EmailText";
 import SocialIcon from "@/components/ui/SocialIcons";
 import { nav, services, site, tel, tel2 } from "@/lib/data";
 
@@ -74,6 +75,12 @@ export default function Footer() {
               <a href={`mailto:${site.email}`} className="footer-link">
                 <Mail size={20} className="shrink-0 text-amber" />
                 {site.email}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${site.email2}`} className="footer-link">
+                <Mail size={20} className="shrink-0 text-amber" />
+                <EmailText email={site.email2} />
               </a>
             </li>
             <li className="flex items-start gap-2.5">

@@ -1,4 +1,5 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import EmailText from "@/components/ui/EmailText";
 import SocialIcon from "@/components/ui/SocialIcons";
 import { site, tel, tel2, wa } from "@/lib/data";
 
@@ -10,6 +11,12 @@ const details = [
   { label: "Alternate Number", value: site.phone2, href: tel2, Icon: Phone },
   { label: "WhatsApp", value: site.whatsapp, href: wa, Icon: WhatsApp, fullOnly: true },
   { label: "Email Us", value: site.email, href: `mailto:${site.email}`, Icon: Mail },
+  {
+    label: "Alternate Email",
+    value: site.email2 && <EmailText email={site.email2} />,
+    href: `mailto:${site.email2}`,
+    Icon: Mail,
+  },
   { label: "Visit Us", value: site.address, Icon: MapPin },
   { label: "Working Hours", value: site.hours, Icon: Clock, fullOnly: true },
 ].filter(({ value }) => value);

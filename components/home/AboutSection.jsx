@@ -45,7 +45,7 @@ export default function AboutSection() {
             ))}
           </div>
 
-          <Link href="/about-2" className="about-btn">
+          <Link href="/about" className="about-btn">
             Discover More
           </Link>
         </div>

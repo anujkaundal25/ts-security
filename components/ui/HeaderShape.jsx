@@ -26,16 +26,6 @@ export default function HeaderShape({ scrolled }) {
           strokeWidth="3"
           vectorEffect="non-scaling-stroke"
         />
-
-        {/* Slanted logo area on large screens */}
-        <g className="hidden lg:block">
-          <path
-            d="M0 1H18.5L15.5 100"
-            stroke="url(#header-gold)"
-            strokeWidth="3"
-            vectorEffect="non-scaling-stroke"
-          />
-        </g>
       </svg>
 
       <span className="header-glow -top-1 left-[36%]" />

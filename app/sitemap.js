@@ -2,7 +2,7 @@ import { siteUrl } from "@/lib/data";
 
 const pages = [
   "/",
-  "/about-2",
+  "/about",
   "/why-ts-security-2",
   "/services-2",
   "/gallery-2",
