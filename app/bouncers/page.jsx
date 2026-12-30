@@ -120,7 +120,7 @@ function BouncerHero() {
           preload
           sizes="(min-width: 1024px) 60vw, 100vw"
           className="object-cover object-bottom"
-        />
+/*  */        />
       </div>
     </section>
   );

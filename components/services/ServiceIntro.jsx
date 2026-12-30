@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CircleCheck, Phone } from "lucide-react";
 import SectionTitle from "@/components/ui/SectionTitle";
@@ -5,7 +6,8 @@ import SlantedPhoto from "@/components/ui/SlantedPhoto";
 import { tel } from "@/lib/data";
 
 // First section of a service page. photoFirst: the photo is on the left on large screens
-export default function ServiceIntro({ badge, title, text, duties, photo, photoFirst }) {
+// fullPhoto: shows the whole photo (needs width and height), for groups that reach its edges
+export default function ServiceIntro({ badge, title, text, duties, photo, photoFirst, fullPhoto }) {
   return (
     <section className="wrap sec grid items-center gap-12 lg:grid-cols-2 xl:gap-20">
       <div>
@@ -35,7 +37,18 @@ export default function ServiceIntro({ badge, title, text, duties, photo, photoF
       </div>
 
       <div className={photoFirst ? "lg:order-first" : ""}>
-        <SlantedPhoto id="service" {...photo} />
+        {fullPhoto ? (
+          <div className="bouncer-event-photo mx-3 sm:mx-4">
+            <Image
+              {...photo}
+              alt={photo.alt}
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="relative h-auto w-full rounded-2xl"
+            />
+          </div>
+        ) : (
+          <SlantedPhoto id="service" {...photo} />
+        )}
       </div>
     </section>
   );

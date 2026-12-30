@@ -19,13 +19,19 @@ export const metadata = {
 export default function PsoPage() {
   return (
     <>
-      <Hero photo="pso" title={service.title} sub={service.text} crumb={service.title} />
+      <Hero photo="pso-team" title={service.title} sub={service.text} crumb={service.title} />
       <ServiceIntro
         badge="Personal Protection"
         title="Someone beside you, all day long"
         text="A personal security officer keeps you safe as you move through the day. A personal assistant keeps the day itself in order. Both stay discreet and work around your routine."
         duties={service.duties}
-        photo={service.photo}
+        photo={{
+          src: "/images/real/armed-guards.webp",
+          alt: "Six TS Security officers standing outside a house",
+          width: 1355,
+          height: 1080,
+        }}
+        fullPhoto
       />
       <DayPlan />
       <WhoYouNeed />
