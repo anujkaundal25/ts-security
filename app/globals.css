@@ -617,8 +617,9 @@
 .bouncer-hero {
   @apply relative bg-midnight pt-24 pb-10 text-white lg:flex lg:min-h-[36vw] lg:items-center lg:pb-24;
 }
+/* The photo has empty wall on the left and at the top, so the slant never reaches the men */
 .bouncer-hero-photo {
-  @apply relative mt-10 h-80 bg-amber sm:h-112 lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:h-full lg:w-[56%];
+  @apply relative mt-10 aspect-[3/2] bg-amber lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:aspect-auto lg:w-[56%];
   clip-path: polygon(0 8%, 100% 0, 100% 100%, 0 100%);
 
   img {

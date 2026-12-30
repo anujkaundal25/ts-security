@@ -78,7 +78,7 @@ function BouncerHero() {
   return (
     <section className="bouncer-hero">
       <div className="wrap rise relative z-10">
-        <div className="lg:w-1/2">
+        <div className="lg:w-[47%]">
           <nav aria-label="Breadcrumb" className="mb-4 flex gap-2 text-sm">
             <Link href="/" className="font-semibold hover:text-amber">
               Home
@@ -88,7 +88,7 @@ function BouncerHero() {
               Bouncers
             </span>
           </nav>
-          <h1 className="text-4xl leading-tight md:text-5xl md:leading-tight 2xl:text-6xl 2xl:leading-tight">
+          <h1 className="text-4xl leading-tight md:text-5xl md:leading-tight lg:text-[min(3.1vw,3.7rem)] lg:leading-tight">
             Professional <span className="hero-gold block">Bouncers in Dehradun</span>
           </h1>
           <p className="mt-4 max-w-xl text-lg text-white/90">
@@ -114,12 +114,12 @@ function BouncerHero() {
       {/* The gold behind the photo shows as a slanted band */}
       <div className="bouncer-hero-photo">
         <Image
-          src="/images/real/hero-bouncers-team.webp"
-          alt="Four TS Security bouncers in black uniform outside a hotel"
+          src="/images/real/hero-bouncers-wall.webp"
+          alt="Six TS Security bouncers in black uniform standing in a row"
           fill
           preload
           sizes="(min-width: 1024px) 60vw, 100vw"
-          className="object-cover object-top"
+          className="object-cover object-bottom"
         />
       </div>
     </section>
