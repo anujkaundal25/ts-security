@@ -6,6 +6,7 @@ const pages = [
   "/why-ts-security",
   "/services",
   ...services.map(({ id }) => `/services/${id}`),
+  "/bouncers",
   "/gallery",
   "/contact",
   "/privacy-policy",

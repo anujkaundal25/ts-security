@@ -6,10 +6,10 @@ export default function NavyCards({ badge, title, text, items }) {
   return (
     <section className="navy-section">
       <Image
-        src="/images/footer-guard.webp"
+        src="/images/real/tall-hotel.webp"
         alt=""
-        width={861}
-        height={1005}
+        width={860}
+        height={1004}
         unoptimized
         className="values-guard"
       />

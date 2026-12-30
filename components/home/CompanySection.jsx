@@ -17,10 +17,10 @@ export default function CompanySection() {
       <div className="wrap relative grid items-center gap-12 lg:grid-cols-[470px_1fr] lg:gap-16">
         <div className="relative">
           <Image
-            src="/images/company-guards.webp"
-            alt="Security guards on duty outside a lit building"
-            width={804}
-            height={492}
+            src="/images/real/wide-hotel.webp"
+            alt="Four TS Security officers outside a hotel"
+            width={900}
+            height={610}
             sizes="(min-width: 1024px) 470px, 100vw"
             className="w-full rounded-2xl"
           />

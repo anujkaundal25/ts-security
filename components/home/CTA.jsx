@@ -16,10 +16,10 @@ export default function CTA({ light }) {
       ) : (
         <>
           <Image
-            src="/images/footer-guard.webp"
+            src="/images/real/tall-hotel.webp"
             alt=""
-            width={861}
-            height={1005}
+            width={860}
+            height={1004}
             className="cta-guard"
           />
           <CornerCurve className="left-0 h-10 w-40 -scale-x-100" />

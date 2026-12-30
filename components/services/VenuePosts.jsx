@@ -17,7 +17,7 @@ export default function VenuePosts() {
   return (
     <section className="navy-section py-16 md:py-24">
       <Image
-        src="/images/gallery-bouncer-nightclub.webp"
+        src="/images/real/wedding-team.webp"
         alt=""
         fill
         sizes="100vw"

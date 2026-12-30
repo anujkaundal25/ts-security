@@ -1,14 +1,13 @@
 import Link from "next/link";
 
 // Banner at the top of the inner pages (the home page uses HomeHero).
+// photo: every page has its own, public/images/real/hero-<photo>.webp
 // crumb: page name for the "Home / ..." links above the title (optional)
-export default function Hero({ title, sub, crumb }) {
+export default function Hero({ photo, title, sub, crumb }) {
   return (
     <section
-      className="bg-navy bg-cover bg-center pt-24 pb-16 text-white"
-      style={{
-        backgroundImage: "linear-gradient(90deg,#03213df2,#03213d99),url(/images/page-banner.webp)",
-      }}
+      className="page-hero"
+      style={{ "--photo": `url("/images/real/hero-${photo}.webp")` }}
     >
       <div className="wrap rise">
         {crumb && (

@@ -4,10 +4,10 @@ import LightWaves from "@/components/ui/LightWaves";
 import { site, tel, tel2 } from "@/lib/data";
 
 // Shared layout of the Privacy Policy and Terms & Conditions pages
-export default function LegalPage({ title, intro, sections }) {
+export default function LegalPage({ photo, title, intro, sections }) {
   return (
     <>
-      <Hero title={title} sub="Last updated: 28 December 2026" />
+      <Hero photo={photo} title={title} sub="Last updated: 28 December 2026" />
 
       <div className="work">
         <LightWaves />

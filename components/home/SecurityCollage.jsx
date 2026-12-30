@@ -4,19 +4,19 @@ const SLANT = "skewX(-16.44)";
 const photos = [
   {
     id: "guard",
-    src: "/images/about-guard.webp",
+    src: "/images/real/collage-left.webp",
     box: { x: 33, y: 88, width: 276, height: 294 },
     frame: { x: 146, y: 88, width: 188, height: 293 },
   },
   {
     id: "officer",
-    src: "/images/about-officer.webp",
+    src: "/images/real/collage-right.webp",
     box: { x: 391, y: 92, width: 232, height: 287 },
     frame: { x: 503.5, y: 92, width: 145, height: 286 },
   },
   {
-    id: "control-room",
-    src: "/images/about-control-room.webp",
+    id: "middle",
+    src: "/images/real/collage-middle.webp",
     box: { x: 217, y: 49, width: 268, height: 364 },
     frame: { x: 340, y: 49, width: 158, height: 363 },
   },
@@ -27,7 +27,7 @@ export default function SecurityCollage({ className }) {
     <svg
       viewBox="26 40 604 390"
       role="img"
-      aria-label="Security guard, CCTV control room operator and security officer with a radio"
+      aria-label="TS Security team members in black uniform with ID cards"
       className={className}
     >
       <defs>
@@ -75,7 +75,7 @@ export default function SecurityCollage({ className }) {
 
       {photos.map(({ id, src, box, frame }) => (
         <g key={id} style={{ filter: "drop-shadow(0 8px 8px #0003)" }}>
-          <image href={src} {...box} preserveAspectRatio="none" clipPath={`url(#collage-${id})`} />
+          <image href={src} {...box} preserveAspectRatio="xMidYMid slice" clipPath={`url(#collage-${id})`} />
           <rect
             {...frame}
             rx="13"

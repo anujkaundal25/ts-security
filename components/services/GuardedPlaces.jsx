@@ -4,22 +4,22 @@ import SectionTitle from "@/components/ui/SectionTitle";
 const places = [
   {
     name: "Homes & housing societies",
-    image: "/images/gallery-security-guard.webp",
+    image: "/images/real/armed-guards.webp",
     text: "The guard knows the residents, calls the flat before letting a visitor in and keeps an eye on parked vehicles.",
   },
   {
     name: "Offices & shops",
-    image: "/images/gallery-corporate-towers.webp",
+    image: "/images/real/hotel-team.webp",
     text: "One guard greets visitors at the reception, checks passes and makes sure everything is locked after closing.",
   },
   {
     name: "Warehouses & sites",
-    image: "/images/gallery-cctv-camera.webp",
+    image: "/images/real/women-team.webp",
     text: "Vehicles and goods are noted on the way in and out, and the boundary is walked through the night.",
   },
   {
     name: "Events & functions",
-    image: "/images/gallery-event-arena.webp",
+    image: "/images/real/wide-stadium.webp",
     text: "Guards cover the gates, the parking and the back entrance, so guests see order from the moment they arrive.",
   },
 ];

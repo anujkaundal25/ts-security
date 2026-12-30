@@ -10,10 +10,10 @@ export default function IndustriesSection() {
   return (
     <section className="navy-section py-16 md:py-20">
       <Image
-        src="/images/cta-guard.webp"
+        src="/images/real/industries-team.webp"
         alt=""
-        width={330}
-        height={230}
+        width={660}
+        height={459}
         className="industries-photo"
       />
       <CornerCurve className="right-0 h-14 w-40 lg:h-20 lg:w-60" />

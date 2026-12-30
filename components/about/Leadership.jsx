@@ -4,8 +4,8 @@ import { ArrowRight, Quote } from "lucide-react";
 
 // Replace the photo and its alt text with a real picture of the owner or manager
 const photo = {
-  src: "/images/gallery-security-guard.webp",
-  alt: "TS Security guard in a cap and sunglasses",
+  src: "/images/real/wide-hotel.webp",
+  alt: "TS Security officers outside a hotel",
 };
 
 export default function Leadership() {
@@ -32,10 +32,10 @@ export default function Leadership() {
           <Image
             src={photo.src}
             alt={photo.alt}
-            width={1116}
-            height={837}
+            width={900}
+            height={610}
             unoptimized
-            className="absolute inset-0 h-full w-full object-cover object-[60%_0]"
+            className="absolute inset-0 h-full w-full object-cover object-[70%_0]"
           />
         </div>
       </div>

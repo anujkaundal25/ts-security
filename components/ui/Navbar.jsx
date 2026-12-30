@@ -75,7 +75,7 @@ export default function Navbar() {
         </button>
 
         <div className="header-menu">
-          <ul className="flex gap-7">
+          <ul className="flex gap-4 whitespace-nowrap xl:gap-7">
             {nav.map(({ label, href }) => (
               <li
                 key={href}

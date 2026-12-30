@@ -31,7 +31,7 @@ const industryIcons = [CalendarDays, Martini, Building2, House, Crown, LockKeyho
 export default function ServicesPage() {
   return (
     <>
-      <Hero title="Our Services" sub="Security for events, businesses, homes and individuals." />
+      <Hero photo="services" title="Our Services" sub="Security for events, businesses, homes and individuals." />
 
       <section className="wrap sec">
         <SectionTitle badge="What We Offer" centered>

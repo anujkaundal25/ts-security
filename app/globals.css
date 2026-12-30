@@ -150,7 +150,7 @@
 }
 /* Menu on large screens */
 .header-menu {
-  @apply hidden items-center gap-6 font-semibold lg:flex;
+  @apply hidden items-center gap-4 text-sm font-semibold lg:flex xl:gap-6 xl:text-base;
 }
 .services-menu {
   @apply invisible absolute top-full left-1/2 -ml-54 w-108 pt-3 opacity-0; /* the padding keeps the mouse inside on its way down */
@@ -185,7 +185,7 @@
   transition:
     --fold 0.6s cubic-bezier(0.45, 0, 0.25, 1),
     visibility 0.6s;
-  transition-delay: calc((2 - var(--pair)) * 70ms);
+  transition-delay: calc((3 - var(--pair)) * 70ms);
 }
 .fold-open {
   --fold: 0deg;
@@ -391,7 +391,7 @@
   @apply relative overflow-hidden py-16 md:py-20;
   background: linear-gradient(#fff, #f1f3f6);
 }
-.why-towers {
+.why-background {
   @apply absolute inset-y-0 right-0 hidden h-full w-1/4 object-cover opacity-15 lg:block;
   mask-image: linear-gradient(90deg, transparent, #000);
 }
@@ -462,6 +462,17 @@
 }
 
 /* About page and the other inner pages */
+/* Banner: its height follows the width of the photo, so the whole team stays in view */
+.page-hero {
+  --shade: linear-gradient(90deg, #03213de6, #03213d99);
+  @apply flex min-h-[28rem] items-center bg-navy bg-cover bg-center pt-24 pb-16 text-white lg:min-h-[36vw];
+  background-image: var(--shade), var(--photo);
+}
+@media (width >= 80rem) {
+  .page-hero {
+    --shade: linear-gradient(90deg, #03213de6, #03213d99 45%, #03213d26 80%);
+  }
+}
 .about-badge {
   @apply inline-block rounded-md px-3 py-1.5 text-xs font-bold tracking-wider text-navy uppercase;
 }
@@ -490,7 +501,7 @@
   background: #f6f8fa;
 }
 .values-guard {
-  @apply absolute bottom-0 left-0 hidden h-3/4 w-auto lg:block;
+  @apply absolute bottom-0 left-0 hidden h-3/4 w-auto opacity-45 mix-blend-luminosity lg:block;
   mask-image: linear-gradient(transparent, #000 45%), linear-gradient(90deg, #000 60%, transparent);
   mask-composite: intersect;
 }
@@ -530,7 +541,7 @@
   background: linear-gradient(100deg, #eef1f5, #fff 35% 65%, #eef1f5);
 }
 .cta-guard {
-  @apply absolute bottom-0 left-[3%] hidden h-full w-auto lg:block;
+  @apply absolute bottom-0 left-[3%] hidden h-full w-auto opacity-45 mix-blend-luminosity lg:block;
   mask-image: linear-gradient(90deg, transparent, #000 25% 70%, transparent);
 }
 .cta-btn {
@@ -581,7 +592,7 @@
 
 /* Industries, team and contact */
 .industries-photo {
-  @apply absolute inset-y-0 left-0 hidden h-full w-auto opacity-70 lg:block;
+  @apply absolute inset-y-0 left-0 hidden h-full w-auto opacity-40 mix-blend-luminosity lg:block;
   mask-image: linear-gradient(90deg, #000 40%, transparent);
 }
 .industry-card {
@@ -602,6 +613,59 @@
   @apply col-span-full flex items-center justify-center gap-2 rounded-md px-6 py-3.5 font-semibold text-white;
   background: linear-gradient(#b97c0c, #96620a);
 }
+/* Bouncers page: slanted gold behind the photos, and the closing panel */
+.bouncer-hero {
+  @apply relative bg-midnight pt-24 pb-10 text-white lg:flex lg:min-h-[36vw] lg:items-center lg:pb-24;
+}
+.bouncer-hero-photo {
+  @apply relative mt-10 h-80 bg-amber sm:h-112 lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:h-full lg:w-[56%];
+  clip-path: polygon(0 8%, 100% 0, 100% 100%, 0 100%);
+
+  img {
+    clip-path: polygon(0 10%, 100% 2%, 100% 100%, 0 100%);
+  }
+}
+/* The whole photo is shown; only the gold behind it is slanted */
+.bouncer-event-photo {
+  @apply relative;
+
+  &::before {
+    content: "";
+    @apply absolute -inset-3 bg-amber sm:-inset-4;
+    clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
+  }
+}
+@media (width >= 64rem) {
+  .bouncer-hero-photo {
+    clip-path: polygon(26% 0, 100% 0, 100% 100%, 0 100%);
+
+    img {
+      clip-path: polygon(27.5% 0, 100% 0, 100% 100%, 1.5% 100%);
+    }
+  }
+}
+.bouncer-cta {
+  @apply relative overflow-hidden rounded-3xl bg-midnight bg-cover bg-center px-5 py-12 text-center text-white;
+  background-image:
+    linear-gradient(90deg, #01162c80, #01162ce6 30% 70%, #01162c80),
+    url("/images/real/wedding-team.webp");
+  background-position: 0 0, 50% 45%;
+}
+/* Gold corners */
+.bouncer-cta::before,
+.bouncer-cta::after {
+  content: "";
+  @apply absolute bottom-0 h-24 w-14 bg-amber;
+}
+.bouncer-cta::before {
+  @apply left-0;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+.bouncer-cta::after {
+  @apply right-0;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
 /* Service pages: day and night panel, venue lights and example day */
 .day-night {
   @apply mt-12 grid overflow-hidden rounded-3xl bg-[#fdf1d9] shadow-lg shadow-navy/10 lg:grid-cols-2;

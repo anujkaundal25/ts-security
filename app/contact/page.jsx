@@ -21,6 +21,7 @@ export default function ContactPage() {
   return (
     <>
       <Hero
+        photo="contact"
         title="Get In Touch With TS Security"
         sub="Tell us your security requirements. Our team is ready to help."
       />

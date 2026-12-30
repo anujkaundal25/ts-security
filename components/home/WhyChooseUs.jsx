@@ -19,11 +19,11 @@ export default function WhyChooseUs() {
   return (
     <section id="why-us" className="why">
       <Image
-        src="/images/gallery-corporate-towers.webp"
+        src="/images/real/wide-stadium.webp"
         alt=""
-        width={600}
-        height={450}
-        className="why-towers"
+        width={1000}
+        height={678}
+        className="why-background"
       />
       <CornerCurve className="right-0 h-20 w-64 lg:h-28 lg:w-96" />
 
@@ -64,7 +64,7 @@ function WhyPhoto() {
       <svg
         viewBox="0 0 620 330"
         role="img"
-        aria-label="Security guard in a cap and sunglasses"
+        aria-label="TS Security team with arms crossed on a stadium field"
         className="w-full"
       >
         <defs>
@@ -86,11 +86,12 @@ function WhyPhoto() {
         <path d="M452 28 346 308H300V200L420 28Z" fill="url(#why-gold)" />
 
         <image
-          href="/images/gallery-security-guard.webp"
+          href="/images/real/wide-stadium.webp"
           x="20"
           y="8"
           width="420"
           height="315"
+          preserveAspectRatio="xMidYMid slice"
           clipPath="url(#why-photo)"
         />
         <path d={photoShape} fill="none" stroke="#e3a636" strokeWidth="2.5" />

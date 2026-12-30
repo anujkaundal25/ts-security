@@ -21,7 +21,7 @@ const story = "";
 export default function AboutPage() {
   return (
     <>
-      <Hero title="About TS Security" sub="Committed to Safety. Dedicated to Protection." />
+      <Hero photo="about" title="About TS Security" sub="Committed to Safety. Dedicated to Protection." />
       <WhoWeAre />
       <Leadership />
 

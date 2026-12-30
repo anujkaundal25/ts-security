@@ -6,20 +6,20 @@ const team = [
   {
     role: "Security Guards",
     text: "Gate duty and patrolling",
-    image: "/images/team-guard.webp",
-    alt: "Security guard in sunglasses with an earpiece",
+    image: "/images/real/collage-left.webp",
+    alt: "Two TS Security guards in black jackets",
   },
   {
     role: "Bouncers",
     text: "Venues and events",
-    image: "/images/team-bouncer.webp",
-    alt: "Bouncer in a black suit at an event entrance",
+    image: "/images/real/wide-bouncers.webp",
+    alt: "TS Security bouncers at a wedding entrance",
   },
   {
     role: "Personal Security Officers",
     text: "Escort and travel support",
-    image: "/images/team-pso.webp",
-    alt: "Personal security officer speaking into a radio",
+    image: "/images/real/wide-hotel.webp",
+    alt: "Four TS Security officers outside a hotel",
   },
 ];
 
@@ -59,7 +59,7 @@ export default function TeamSection() {
                 width={560}
                 height={560}
                 sizes="(min-width: 640px) 33vw, 120px"
-                className="w-30 shrink-0 sm:w-full"
+                className="aspect-square w-30 shrink-0 object-cover sm:w-full"
               />
               <div className="p-4">
                 <h3 className="text-lg leading-tight">{role}</h3>

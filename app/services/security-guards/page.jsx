@@ -37,7 +37,7 @@ const types = [
 export default function SecurityGuardsPage() {
   return (
     <>
-      <Hero title={service.title} sub={service.text} crumb={service.title} />
+      <Hero photo="security-guards" title={service.title} sub={service.text} crumb={service.title} />
       <ServiceIntro
         badge="Guards & Gunmen"
         title="A steady presence at your gate"

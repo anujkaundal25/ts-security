@@ -50,6 +50,7 @@ export default function WhyPage() {
   return (
     <>
       <Hero
+        photo="why-ts-security"
         title="Why TS Security?"
         sub="People you can count on, and a clear plan for every place we protect."
         crumb="Why TS Security"
@@ -84,8 +85,8 @@ function Intro() {
       </div>
       <SlantedPhoto
         id="why-team"
-        src="/images/why-team.webp"
-        alt="Seven security guards in black suits and sunglasses standing in formation"
+        src="/images/real/wide-women.webp"
+        alt="Women of the TS Security team in black uniform"
       />
     </section>
   );
@@ -97,8 +98,8 @@ function Coverage() {
       <div className="order-last lg:order-first">
         <SlantedPhoto
           id="why-event"
-          src="/images/gallery-event-concert.webp"
-          alt="Concert crowd under stage lights"
+          src="/images/real/wide-stadium.webp"
+          alt="TS Security team with arms crossed on a stadium field"
         />
       </div>
       <div>
@@ -129,10 +130,10 @@ function Reasons() {
   return (
     <section className="navy-section border-t-2 border-white bg-clip-padding!">
       <Image
-        src="/images/footer-guard.webp"
+        src="/images/real/tall-hotel.webp"
         alt=""
-        width={861}
-        height={1005}
+        width={860}
+        height={1004}
         unoptimized
         className="values-guard"
       />

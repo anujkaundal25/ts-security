@@ -27,16 +27,13 @@ const manners = [
 export default function PersonalSecurityPage() {
   return (
     <>
-      <Hero title={service.title} sub={service.text} crumb={service.title} />
+      <Hero photo="personal-security" title={service.title} sub={service.text} crumb={service.title} />
       <ServiceIntro
         badge="Bouncers & Escorts"
         title="Firm at the door, friendly to your guests"
         text="People should enjoy your event and barely notice the security. Our bouncers control entry, stay close when needed and settle problems without spoiling the evening."
         duties={service.duties}
-        photo={{
-          src: "/images/why-team.webp",
-          alt: "Security team in black suits and sunglasses standing in formation",
-        }}
+        photo={service.photo}
         photoFirst
       />
       <VenuePosts />

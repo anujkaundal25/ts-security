@@ -37,10 +37,8 @@ export default function WhoWeAre() {
 
         <SlantedPhoto
           id="who"
-          src="/images/why-event-security.webp"
-          alt="Security officer watching over a crowd at an event"
-          top={-55}
-          height={699}
+          src="/images/real/wide-stadium.webp"
+          alt="TS Security team with arms crossed on a stadium field"
         />
       </div>
 
