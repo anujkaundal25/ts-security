@@ -50,7 +50,7 @@ export default function WhyPage() {
   return (
     <>
       <Hero
-        photo="why-ts-security"
+        photo="women"
         title="Why TS Security?"
         sub="People you can count on, and a clear plan for every place we protect."
         crumb="Why TS Security"

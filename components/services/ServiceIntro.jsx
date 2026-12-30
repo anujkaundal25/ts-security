@@ -42,6 +42,7 @@ export default function ServiceIntro({ badge, title, text, duties, photo, photoF
             <Image
               {...photo}
               alt={photo.alt}
+              loading="eager"
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="relative h-auto w-full rounded-2xl"
             />

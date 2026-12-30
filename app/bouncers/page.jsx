@@ -89,17 +89,26 @@ function BouncerHero() {
             </span>
           </nav>
           <h1 className="text-4xl leading-tight md:text-5xl md:leading-tight lg:text-[min(3.1vw,3.7rem)] lg:leading-tight">
-            Professional <span className="hero-gold block">Bouncers in Dehradun</span>
+            Professional{" "}
+            <span className="hero-gold block">Bouncers in Dehradun</span>
           </h1>
           <p className="mt-4 max-w-xl text-lg text-white/90">
-            Trained, disciplined and experienced bouncers for weddings, parties, hotels, nightclubs
-            and large events.
+            Trained, disciplined and experienced bouncers for weddings, parties,
+            hotels, nightclubs and large events.
           </p>
 
           <ul className="mt-7 grid gap-4 sm:grid-cols-3 lg:max-w-xl">
             {highlights.map(({ name, Icon }) => (
-              <li key={name} className="flex items-center gap-3 text-sm leading-snug">
-                <Icon size={30} strokeWidth={1.75} aria-hidden="true" className="shrink-0 text-amber" />
+              <li
+                key={name}
+                className="flex items-center gap-3 text-sm leading-snug"
+              >
+                <Icon
+                  size={30}
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                  className="shrink-0 text-amber"
+                />
                 <span className="max-w-32">{name}</span>
               </li>
             ))}
@@ -120,7 +129,7 @@ function BouncerHero() {
           preload
           sizes="(min-width: 1024px) 60vw, 100vw"
           className="object-cover object-bottom"
-/*  */        />
+        />
       </div>
     </section>
   );
@@ -151,7 +160,11 @@ function BouncerServices() {
       </SectionTitle>
       <ul className="mt-10 grid gap-6 md:grid-cols-3">
         {services.map((service) => (
-          <ServiceLink key={service.id} dark={service.id === highlighted} {...service} />
+          <ServiceLink
+            key={service.id}
+            dark={service.id === highlighted}
+            {...service}
+          />
         ))}
       </ul>
     </section>
@@ -186,7 +199,9 @@ function ServiceLink({ id, title, text, image, alt, dark }) {
             >
               {title}
             </strong>
-            <span className={`mt-2 block text-sm ${dark ? "text-white/85" : "text-navy/80"}`}>
+            <span
+              className={`mt-2 block text-sm ${dark ? "text-white/85" : "text-navy/80"}`}
+            >
               {text}
             </span>
           </span>
@@ -210,7 +225,12 @@ function Reasons() {
       <ul className="mt-8 grid grid-cols-2 gap-y-8 lg:grid-cols-4 lg:divide-x lg:divide-navy/15">
         {reasons.map(({ name, Icon }) => (
           <li key={name} className="flex flex-col items-center gap-3 px-3">
-            <Icon size={42} strokeWidth={1.6} aria-hidden="true" className="text-gold" />
+            <Icon
+              size={42}
+              strokeWidth={1.6}
+              aria-hidden="true"
+              className="text-gold"
+            />
             <h3 className="text-base sm:text-lg">{name}</h3>
           </li>
         ))}
@@ -234,10 +254,12 @@ function EventTypes() {
           />
         </div>
         <div>
-          <SectionTitle badge="Event Expertise">Bouncers for All Types of Events</SectionTitle>
+          <SectionTitle badge="Event Expertise">
+            Bouncers for All Types of Events
+          </SectionTitle>
           <p className="mt-5 max-w-xl text-lg text-navy/80">
-            Reliable security personnel to manage crowds, maintain discipline and ensure a safe and
-            smooth event.
+            Reliable security personnel to manage crowds, maintain discipline
+            and ensure a safe and smooth event.
           </p>
           <ul className="mt-7 grid grid-cols-2 gap-4 xl:grid-cols-4">
             {events.map(({ name, Icon }) => (
@@ -245,7 +267,12 @@ function EventTypes() {
                 key={name}
                 className="flex flex-col items-center justify-center gap-3 rounded-xl border border-navy/10 bg-white px-2 py-5 text-center shadow-md shadow-navy/10"
               >
-                <Icon size={34} strokeWidth={1.6} aria-hidden="true" className="text-gold" />
+                <Icon
+                  size={34}
+                  strokeWidth={1.6}
+                  aria-hidden="true"
+                  className="text-gold"
+                />
                 <h3 className="text-base leading-tight">{name}</h3>
               </li>
             ))}
@@ -273,7 +300,9 @@ function BookingSteps() {
               {index + 1}
             </span>
             <Icon size={34} strokeWidth={1.6} aria-hidden="true" />
-            <h3 className="max-w-44 text-base leading-snug text-balance">{name}</h3>
+            <h3 className="max-w-44 text-base leading-snug text-balance">
+              {name}
+            </h3>
             {index < steps.length - 1 && (
               <ChevronRight
                 size={32}
@@ -292,7 +321,10 @@ function BouncerCTA() {
   return (
     <section className="bouncer-cta">
       <h2 className="mb-2">Need Professional Bouncers for Your Event?</h2>
-      <p className="mb-6">Get a reliable, trained and disciplined team for complete event security.</p>
+      <p className="mb-6">
+        Get a reliable, trained and disciplined team for complete event
+        security.
+      </p>
       <Buttons centered />
     </section>
   );

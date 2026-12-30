@@ -19,7 +19,12 @@ export const metadata = {
 export default function PsoPage() {
   return (
     <>
-      <Hero photo="pso-team" title={service.title} sub={service.text} crumb={service.title} />
+      <Hero
+        photo="stadium-arms-crossed"
+        title={service.title}
+        sub={service.text}
+        crumb={service.title}
+      />
       <ServiceIntro
         badge="Personal Protection"
         title="Someone beside you, all day long"

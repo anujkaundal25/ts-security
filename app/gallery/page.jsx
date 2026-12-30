@@ -14,7 +14,7 @@ export const metadata = {
 export default function GalleryPage() {
   return (
     <>
-      <Hero photo="gallery" title="Gallery" sub="Our teams and assignments." />
+      <Hero photo="women" title="Gallery" sub="Our teams and assignments." />
       <section className="wrap sec">
         <SectionTitle badge="Photo Gallery" centered>
           Security in Every Setting

@@ -61,7 +61,7 @@ const sections = [
 export default function PrivacyPolicyPage() {
   return (
     <LegalPage
-      photo="privacy-policy"
+      photo="stadium"
       title="Privacy Policy"
       intro="This policy explains what information TS Security collects through this website, and what we do with it."
       sections={sections}

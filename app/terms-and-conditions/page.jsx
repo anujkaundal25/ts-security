@@ -56,7 +56,7 @@ const sections = [
 export default function TermsPage() {
   return (
     <LegalPage
-      photo="terms-and-conditions"
+      photo="wedding"
       title="Terms & Conditions"
       intro="These terms apply when you use the TS Security website or ask us for security services."
       sections={sections}

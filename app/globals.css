@@ -462,15 +462,28 @@
 }
 
 /* About page and the other inner pages */
-/* Banner: its height follows the width of the photo, so the whole team stays in view */
+/* Banner that shows the whole team: below the text on small screens, behind it on large ones */
 .page-hero {
-  --shade: linear-gradient(90deg, #03213de6, #03213d99);
-  @apply flex min-h-[28rem] items-center bg-navy bg-cover bg-center pt-24 pb-16 text-white lg:min-h-[36vw];
+  --shade: linear-gradient(0deg, #03213d00 calc(var(--height) - 10vw), #03213d var(--height));
+  @apply flex items-center bg-navy bg-no-repeat pt-32 text-white lg:pt-24;
+  padding-bottom: calc(var(--height) + 1.5rem);
   background-image: var(--shade), var(--photo);
+  background-position: 0 0, right bottom;
+  background-size: 100% 100%, 100% auto;
 }
-@media (width >= 80rem) {
+@media (width >= 64rem) {
   .page-hero {
-    --shade: linear-gradient(90deg, #03213de6, #03213d99 45%, #03213d26 80%);
+    --edge: calc(100% - var(--width));
+    --shade:
+      linear-gradient(90deg, #03213d var(--edge), #03213d00 calc(var(--edge) + 5vw)),
+      linear-gradient(90deg, #03213dd9, #03213d80 45%, #03213d00 75%);
+    /* The team in the photo and the header above it */
+    min-height: calc(var(--team) + min(150px, 8vw + 28px));
+    text-shadow: 0 1px 6px #03213d;
+    padding-bottom: 4rem;
+    background-position: 0 0, 0 0, var(--position, right bottom);
+    align-items: var(--text, center);
+    background-size: 100% 100%, 100% 100%, var(--width) auto;
   }
 }
 .about-badge {
