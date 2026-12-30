@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, Eye, Target } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { MissionIcon, VisionIcon } from "@/components/ui/GoalIcons";
 import SectionTitle from "@/components/ui/SectionTitle";
 import SlantedPhoto from "@/components/ui/SlantedPhoto";
 
@@ -7,12 +8,12 @@ const goals = [
   {
     title: "Our Mission",
     text: "To protect people and property with disciplined, well-briefed personnel.",
-    Icon: Target,
+    Icon: MissionIcon,
   },
   {
     title: "Our Vision",
     text: "To be a security partner that clients trust and recommend.",
-    Icon: Eye,
+    Icon: VisionIcon,
   },
 ];
 
@@ -50,7 +51,7 @@ export default function WhoWeAre() {
             className="flex items-center gap-6 rounded-2xl border border-navy/10 bg-white p-6 shadow-md shadow-navy/5 sm:p-8"
           >
             <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-amber/15 text-gold">
-              <Icon size={42} strokeWidth={1.75} aria-hidden="true" />
+              <Icon size={54} />
             </span>
             <div>
               <h3 className="mb-1">{title}</h3>

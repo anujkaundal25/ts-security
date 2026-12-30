@@ -1,19 +1,18 @@
 import Link from "next/link";
-import { LocateFixed } from "lucide-react";
 import { Eyebrow } from "@/components/home/Decor";
-import { SuitIcon } from "@/components/home/Icons";
 import SecurityCollage from "@/components/home/SecurityCollage";
+import { MissionIcon, VisionIcon } from "@/components/ui/GoalIcons";
 
 const goals = [
   {
     title: "Vision",
     text: "To be a security partner that clients trust and recommend.",
-    icon: <SuitIcon className="h-7 w-7" />,
+    icon: <VisionIcon size={42} />,
   },
   {
     title: "Mission",
     text: "To protect people and property with disciplined, well-briefed personnel.",
-    icon: <LocateFixed size={30} strokeWidth={3} />,
+    icon: <MissionIcon size={36} />,
   },
 ];
 
