@@ -3,7 +3,7 @@ import Hero from "@/components/Hero";
 import CTA from "@/components/home/CTA";
 import OtherServices from "@/components/services/OtherServices";
 import ServiceIntro from "@/components/services/ServiceIntro";
-import VenuePlan from "@/components/services/VenuePlan";
+import VenuePosts from "@/components/services/VenuePosts";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { services } from "@/lib/data";
 
@@ -39,7 +39,7 @@ export default function PersonalSecurityPage() {
         }}
         photoFirst
       />
-      <VenuePlan />
+      <VenuePosts />
       <Manners />
       <div className="border-t border-navy/10">
         <OtherServices current={service.id} />

@@ -578,9 +578,6 @@
     }
   }
 }
-.social-circle {
-  @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/40;
-}
 
 /* Industries, team and contact */
 .industries-photo {
@@ -605,7 +602,7 @@
   @apply col-span-full flex items-center justify-center gap-2 rounded-md px-6 py-3.5 font-semibold text-white;
   background: linear-gradient(#b97c0c, #96620a);
 }
-/* Service pages: day and night panel, venue plan and example day */
+/* Service pages: day and night panel, venue lights and example day */
 .day-night {
   @apply mt-12 grid overflow-hidden rounded-3xl bg-[#fdf1d9] shadow-lg shadow-navy/10 lg:grid-cols-2;
 }
@@ -630,31 +627,80 @@
     clip-path: polygon(7rem 0, 100% 0, 100% 100%, 0 100%);
   }
 }
-.venue-pin {
-  @apply cursor-pointer;
+/* Stage lights: each lamp on the rig lights one post */
+.venue-photo {
+  opacity: 0.3;
+  mask-image: linear-gradient(#000, transparent 85%);
 }
-.venue-glow {
-  fill: #f5b43c;
-  opacity: 0;
-  transition: opacity 0.6s ease;
+.venue-rig {
+  @apply hidden h-7 border-y-4 border-[#8fa3b8] opacity-60 lg:block;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E%3Cpath d='M0 20L20 0L40 20' fill='none' stroke='%238fa3b8' stroke-width='2.5'/%3E%3C/svg%3E")
+    center / 40px 20px repeat-x;
 }
-.venue-dot {
-  @apply fill-midnight stroke-amber;
-  stroke-width: 3;
-  transition: fill 0.6s ease;
+.venue-posts {
+  @apply grid max-w-2xl gap-8 lg:max-w-[120rem] lg:grid-cols-5 lg:gap-5;
 }
-.venue-pin text {
-  @apply fill-amber font-display;
+.venue-post {
+  @apply relative flex items-center gap-5 lg:block lg:text-center;
 }
-.venue-pin-active {
-  .venue-glow {
-    opacity: 0.3;
+.venue-lamp {
+  @apply relative z-10 mx-auto hidden w-15 lg:block;
+}
+.venue-beam {
+  @apply pointer-events-none absolute inset-x-0 top-13 hidden h-72 lg:block;
+  filter: blur(5px);
+  opacity: 0.7;
+  transition: opacity 0.4s ease;
+
+  &::before {
+    content: "";
+    @apply absolute inset-0;
+    background: linear-gradient(#ffe2a0d9, #f5b43c66 45%, #f5b43c1f);
+    clip-path: polygon(calc(50% - 15px) 0, calc(50% + 15px) 0, 100% 100%, 0 100%);
   }
-  .venue-dot {
-    @apply fill-amber;
+}
+/* The icon stands in the pool of light on the floor */
+.venue-spot {
+  @apply relative flex h-20 w-20 shrink-0 items-center justify-center rounded-full lg:mt-28 lg:mb-6 lg:h-36 lg:w-full lg:items-end lg:pb-5;
+  background: radial-gradient(closest-side, #f5b43c73, transparent);
+
+  svg {
+    @apply h-10 w-10 lg:h-20 lg:w-20;
   }
-  text {
-    @apply fill-midnight;
+}
+@media (width >= 64rem) {
+  .venue-spot {
+    background: radial-gradient(closest-side, #ffe2a0b3, #f5b43c40 60%, transparent) bottom / 100% 3.5rem
+      no-repeat;
+  }
+  .venue-post[data-open] .venue-beam {
+    animation: lamp-on 0.7s backwards;
+  }
+  .venue-post:nth-child(2) .venue-beam {
+    animation-delay: 0.25s;
+  }
+  .venue-post:nth-child(3) .venue-beam {
+    animation-delay: 0.5s;
+  }
+  .venue-post:nth-child(4) .venue-beam {
+    animation-delay: 0.75s;
+  }
+  .venue-post:nth-child(5) .venue-beam {
+    animation-delay: 1s;
+  }
+}
+@keyframes lamp-on {
+  from {
+    opacity: 0;
+  }
+}
+/* Pointing at a post turns its light up and the others down */
+@media (hover: hover) {
+  .venue-posts:has(.venue-post:hover) .venue-beam {
+    opacity: 0.25;
+  }
+  .venue-posts .venue-post:hover .venue-beam {
+    opacity: 1;
   }
 }
 .day-plan {

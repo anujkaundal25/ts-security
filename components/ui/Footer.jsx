@@ -2,15 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { CornerCurve } from "@/components/home/Decor";
-import EmailText from "@/components/ui/EmailText";
-import SocialIcon from "@/components/ui/SocialIcons";
 import { mapsLink, nav, services, site, tel, tel2 } from "@/lib/data";
 
 // Services have their own column, so they are left out here
-const quickLinks = [
-  ...nav.filter(({ label }) => label !== "Services"),
-  { label: "Gallery", href: "/gallery" },
-];
+const quickLinks = nav.filter(({ label }) => label !== "Services");
 
 export default function Footer() {
   return (
@@ -18,7 +13,7 @@ export default function Footer() {
       <div className="relative border-b border-gold">
         <CornerCurve className="right-0 h-14 w-40 lg:h-24 lg:w-72" />
 
-        <div className="wrap relative grid gap-10 py-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_1.4fr_1.2fr] lg:gap-0">
+        <div className="wrap relative grid gap-10 py-10 sm:grid-cols-[1fr_auto] lg:grid-cols-[1.3fr_0.9fr_1.4fr_auto] lg:gap-0">
           <div className="lg:pr-8">
             <Link href="/" className="inline-block">
               <Image
@@ -32,14 +27,9 @@ export default function Footer() {
                 TS <span className="text-amber">Security</span>
               </p> */}
             </Link>
-            <p className="mt-4 mb-5 max-w-72 text-base">
+            <p className="mt-4 max-w-72 text-base">
               Bouncers and security services for events, businesses and homes.
             </p>
-            <div className="flex gap-3">
-              {Object.entries(site.social).map(([name, url]) => (
-                <SocialLink key={name} name={name} url={url} />
-              ))}
-            </div>
           </div>
 
           <FooterColumn title="Quick Links">
@@ -74,17 +64,11 @@ export default function Footer() {
             <li>
               <a href={`mailto:${site.email}`} className="footer-link">
                 <Mail size={20} className="shrink-0 text-amber" />
-                {site.email}
+                <FooterEmail email={site.email} />
               </a>
             </li>
             <li>
-              <a href={`mailto:${site.email2}`} className="footer-link">
-                <Mail size={20} className="shrink-0 text-amber" />
-                <EmailText email={site.email2} />
-              </a>
-            </li>
-            <li>
-              <a href={mapsLink} className="footer-link items-start!">
+              <a href={mapsLink} className="footer-link max-w-70 items-start!">
                 <MapPin size={20} className="mt-0.5 shrink-0 fill-amber text-midnight" />
                 {site.address}
               </a>
@@ -110,7 +94,7 @@ export default function Footer() {
 
 function FooterColumn({ title, children }) {
   return (
-    <div className="lg:border-l lg:border-white/25 lg:px-8">
+    <div className="lg:border-l lg:border-white/25 lg:px-5 lg:last:pr-0 xl:px-8 xl:last:pr-0">
       <h3 className="mb-3 text-lg text-amber">{title}</h3>
       <ul className="space-y-2">{children}</ul>
     </div>
@@ -127,14 +111,9 @@ function ArrowLink({ href, children }) {
   );
 }
 
-// Becomes a link once its address is set in lib/data.js
-function SocialLink({ name, url }) {
-  const icon = <SocialIcon name={name} size={18} />;
-  if (!url) return <span className="social-circle">{icon}</span>;
-
+// Stays on one line; the text shrinks slightly on narrow phones so it fits
+function FooterEmail({ email }) {
   return (
-    <a href={url} aria-label={name} className="social-circle hover:text-amber">
-      {icon}
-    </a>
+    <span className="text-[min(1em,calc((100vw-8.25rem)/18))] whitespace-nowrap">{email}</span>
   );
 }

@@ -44,11 +44,7 @@ export default function LegalPage({ title, intro, sections }) {
               <br />
               Email:{" "}
               <a href={`mailto:${site.email}`} className="text-amber hover:underline">
-                {site.email}
-              </a>
-              {", "}
-              <a href={`mailto:${site.email2}`} className="text-amber hover:underline">
-                <EmailText email={site.email2} />
+                <EmailText email={site.email} />
               </a>
             </p>
           </section>
