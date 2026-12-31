@@ -26,4 +26,4 @@ npm start
 
 Edit `public/.htaccess`, not the copy in `out`: each export replaces that folder.
 
-The enquiry form needs the Node.js server (`app/api/enquiry`), so it does not send on static hosting.
+The enquiry form sends through EmailJS from the browser, so it also works on static hosting. The EmailJS IDs are in `components/ContactForm.jsx`.

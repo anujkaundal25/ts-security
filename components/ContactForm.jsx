@@ -11,6 +11,48 @@ const fields = [
   { name: "location", label: "Location", type: "text", optional: true },
 ];
 
+// EmailJS sends the enquiry from the browser, so it also works on static hosting.
+// These IDs are public by design. "primary_service" is the default email service of the account.
+const emailjs = {
+  service_id: "primary_service",
+  template_id: "template_b92hkkp",
+  user_id: "7CTGRanSovsPebnWg",
+};
+
+// {{message}} holds every detail of the enquiry, so the template needs no other field in its body.
+// {{name}}, {{phone}}, {{email}}, {{location}}, {{requirement}}, {{service}}, {{title}} and {{time}}
+// also work, for example in the subject or "Reply To".
+async function sendEnquiry(data) {
+  const details = [
+    `Name: ${data.name}`,
+    `Phone: ${data.phone}`,
+    `Email: ${data.email}`,
+    `Location: ${data.location || "-"}`,
+    `Requirement: ${data.requirement}`,
+    `Service: ${data.service}`,
+    `Message: ${data.message || "-"}`,
+  ].join("\n");
+
+  const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      ...emailjs,
+      template_params: {
+        ...data,
+        message: details,
+        title: `${data.service} - ${data.requirement}`,
+        time: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
+      },
+    }),
+  });
+
+  if (!response.ok) {
+    console.error("EmailJS:", response.status, await response.text());
+    throw new Error("the enquiry could not be delivered");
+  }
+}
+
 // marked: puts * on the required fields and makes the location and message optional (Contact page)
 export default function ContactForm({ marked }) {
   const star = marked ? " *" : "";
@@ -26,15 +68,7 @@ export default function ContactForm({ marked }) {
     setMessage("");
 
     try {
-      const response = await fetch("/api/enquiry", {
-        method: "POST",
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
-      });
-      // Static hosting has no enquiry API and answers with an HTML page
-      const result = await response.json().catch(() => ({
-        error: "The enquiry form is not connected yet",
-      }));
-      if (!response.ok || !result.ok) throw new Error(result.error);
+      await sendEnquiry(Object.fromEntries(new FormData(form)));
 
       form.reset();
       setMessage("Enquiry sent. We will contact you.");
