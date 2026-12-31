@@ -30,8 +30,11 @@ export default function ContactForm({ marked }) {
         method: "POST",
         body: JSON.stringify(Object.fromEntries(new FormData(form))),
       });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error);
+      // Static hosting has no enquiry API and answers with an HTML page
+      const result = await response.json().catch(() => ({
+        error: "The enquiry form is not connected yet",
+      }));
+      if (!response.ok || !result.ok) throw new Error(result.error);
 
       form.reset();
       setMessage("Enquiry sent. We will contact you.");

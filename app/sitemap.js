@@ -1,5 +1,7 @@
 import { services, siteUrl } from "@/lib/data";
 
+export const dynamic = "force-static";
+
 const pages = [
   "/",
   "/about",

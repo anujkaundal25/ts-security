@@ -1,0 +1,71 @@
+# Apache settings for the static site ("npm run export").
+# Upload to the web root together with the other files in the out folder.
+
+Options -Indexes
+ErrorDocument 404 /404.html
+
+# /services is both a page (services.html) and a folder; do not redirect to /services/
+<IfModule mod_dir.c>
+  DirectoryIndex index.html
+  DirectorySlash Off
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Leave SSL certificate checks alone
+  RewriteRule ^\.well-known/ - [L]
+
+  # Old page addresses (same list as next.config.mjs)
+  RewriteRule ^(about|why-ts-security|services|gallery|contact)-2/?$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+  # HTTP to HTTPS
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # /index.html to /, /about.html to /about
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+  RewriteRule ^ / [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/([^\s?]+)\.html[\s?]
+  RewriteRule ^ /%1 [R=301,L]
+
+  # /about/ to /about
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # Show about.html at /about
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+)$ /$1.html [L]
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Pages: always check for a new version
+  <FilesMatch "\.(html|txt|xml)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+
+  # Pictures: one week
+  <FilesMatch "\.(webp|png|jpe?g|svg|ico)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+
+  # Build files have a new name after every change: one year
+  <IfModule mod_setenvif.c>
+    SetEnvIf Request_URI "^/_next/static/" BUILD_FILE
+    Header set Cache-Control "public, max-age=31536000, immutable" env=BUILD_FILE
+  </IfModule>
+</IfModule>
